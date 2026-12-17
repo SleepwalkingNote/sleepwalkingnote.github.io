@@ -120,7 +120,6 @@ function setLanguage(isEnglish) {
   document.title = english ? "Xin Shao | Personal Homepage" : title;
   description.content = english ? "Xin Shao, a master’s student at Wuhan University. I study wake words, multi-speaker speech recognition, weak LiDAR signal detection, and terrain and sea surface reconstruction." : chineseDescription;
   translations.forEach(({node,property,zh,en}) => node[property] = english ? en : zh);
-  one(".primary").download = english ? "Xin-Shao-CV-ZH.pdf" : "邵鑫-个人简历.pdf";
   onScroll();
 }
 langButton.addEventListener("click", () => {

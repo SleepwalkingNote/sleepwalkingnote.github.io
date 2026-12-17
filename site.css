@@ -52,7 +52,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgb(28 65 119 / 8%);
 }
-.navigation, nav, .utilities, #language, .signature, .actions, .mail, .contact, .copy, .primary, .company, .detail-link, .metadata, .degree { display: flex; align-items: center; }
+.navigation, nav, .utilities, #language, .signature, .actions, .mail, .contact, .copy, .company, .detail-link, .metadata, .degree { display: flex; align-items: center; }
 .navigation { min-height: var(--header); gap: clamp(25px,3vw,52px); }
 .signature {
   margin-right: auto;
@@ -111,13 +111,11 @@ h1 span[lang] { color: var(--blue); font-size: .65em; font-weight: 650; letter-s
 .discipline::before { content: ""; height: .9em; width: 1px; background: #adbbd3; margin: 0 1rem 0 .25rem; }
 .bio { font-size: 1.125rem; line-height: 1.95; color: var(--body); margin-top: 20px; max-width: 31em; text-wrap: pretty; }
 .actions { gap: 14px; margin-top: 32px; flex-wrap: wrap; }
-.primary, .contact, .profile { min-height: 50px; border-radius: 10px; }
-.primary { background: var(--blue); color: #fff; padding: 10px 24px; gap: 10px; font-weight: 650; box-shadow: 0 4px 10px rgb(39 91 220 / 13%); transition: transform .2s, background .2s; }
-.primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+.contact, .profile { min-height: 50px; border-radius: 10px; }
 .contact, .profile { position: relative; border: 1px solid #cfd9e9; background: rgb(255 255 255 / 88%); color: #273a59; }
 .profile, .repository { display:inline-flex; align-items:center; justify-content:center; gap: 9px; font-weight: 700; }
-.profile { padding: 0 16px; }
-.profile:hover { background:white; color:var(--blue-dark); border-color:#abc1eb; }
+.profile { padding: 0 21px; background:var(--blue); border-color:var(--blue); color:white; transition:background .2s; }
+.profile:hover { background:var(--blue-dark); border-color:var(--blue-dark); }
 .repository { margin: 18px 0 -5px; padding-block: 6px; color:var(--blue-dark); font-size:.96rem; }
 .repository:hover span { text-decoration:underline; text-underline-offset:.22em; }
 .mail { padding: 8px 0 8px 17px; gap: 10px; font-weight: 600; }
@@ -339,7 +337,6 @@ dialog[open] { animation: appear .2s ease-out; }
 }
 @media (min-width: 1171px) and (max-width: 1240px) {
   .actions { gap:12px; }
-  .primary { padding-inline:17px; }
   .profile { padding-inline:12px; }
 }
 @media (max-width: 1170px) {
@@ -351,7 +348,6 @@ dialog[open] { animation: appear .2s ease-out; }
   .portrait { border-width: 6px; }
   .bio { font-size: 1.06rem; }
   .actions { gap: 12px; }
-  .actions .primary { padding-inline:17px; }
   .profile { padding-inline:12px; }
   .jobs { gap: 16px; }
   .job { padding: 24px 20px 17px; }
@@ -364,7 +360,6 @@ dialog[open] { animation: appear .2s ease-out; }
 }
 @media (min-width: 991px) and (max-width: 1090px) {
   .actions { gap:10px; }
-  .actions .primary { gap:8px; padding-inline:14px; }
   .profile { padding-inline:10px; font-size:.93rem; }
   .contact { font-size:.93rem; }
   .mail { padding-left:11px; gap:6px; }
@@ -382,9 +377,7 @@ dialog[open] { animation: appear .2s ease-out; }
   .degree { font-size: 1.06rem; }
   .bio { font-size: 1rem; }
   .actions { gap: 12px; margin-top: 24px; }
-  .primary { padding-inline: 17px; }
   .contact { font-size: .94rem; }
-  .profile span { display:none; }
   .profile { min-width:46px; padding-inline:9px; }
   .block { padding-block: 48px 60px; }
   .jobs { grid-template-columns: 1fr; gap: 17px; }
@@ -414,7 +407,6 @@ dialog[open] { animation: appear .2s ease-out; }
   .academics { gap: 4%; }
   .degree { gap: .45rem; }
   .discipline::before { margin:0 10px 0 3px; }
-  .actions .primary { font-size:.94rem; gap:7px; }
   .mail { padding-left:12px; gap:7px; }
   .actions .icon { width: 1.1rem; height: 1.1rem; }
   .trails figcaption { padding: 42px 12px 12px; font-size:.95rem; gap:5px; }
@@ -434,9 +426,7 @@ dialog[open] { animation: appear .2s ease-out; }
   .bio { margin-top: 13px; line-height:1.85; max-width:none; }
   .bio p { display: block; }
   .actions { gap:10px; margin-top:21px; }
-  .primary, .contact, .profile { min-height:46px; font-size:.875rem; }
-  .profile span { display:inline; }
-  .actions .primary { font-size:.91rem; padding:10px 16px; }
+  .contact, .profile { min-height:46px; font-size:.875rem; }
   .mail { padding-left: 11px; gap: 6px; }
   .copy { width:37px; }
   .copy .icon { width:1rem; height:1rem; }
@@ -492,24 +482,25 @@ dialog[open] { animation: appear .2s ease-out; }
 }
 @media (min-width:741px) and (max-width:816px) {
   .actions { gap:8px; }
-  .actions .primary { padding-inline:10px; }
   .contact { font-size:.88rem; }
   .mail { padding-left:9px; }
   .copy { width:36px; }
 }
 @media (max-width:530px) {
-  .actions { display:grid; grid-template-columns:1fr 1fr; }
-  .actions .primary, .contact { justify-content:center; }
-  .contact { grid-area:2/1/3/3; }
-  .copy { position:absolute; right:5px; }
-  .mail { padding:8px 23px 8px 0; }
+  .actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; }
+  .actions .contact { justify-content:space-between; }
+  .actions .mail { padding:8px 0 8px 10px; gap:6px; }
+  .actions .profile { padding-inline:10px; gap:6px; }
   .feedback { left:0; text-align:center; }
+}
+@media (max-width:388px) {
+  .actions .profile span { display:none; }
+  .actions .profile { min-width:46px; }
 }
 @media (max-width: 410px) {
   .wrap { width: 90%; }
   .degree { gap: 5px; font-size: .935rem; }
   .discipline::before { margin:0 7px 0 2px; }
-  .actions .primary { padding-inline: 13px; font-size: .875rem; }
   .contact { font-size: .875rem; }
   .mail { padding-left: 0; }
   .job { padding-inline: 18px; }
@@ -518,8 +509,7 @@ dialog[open] { animation: appear .2s ease-out; }
   .degree { flex-wrap:wrap; }
   .degree .discipline { width:100%; }
   .discipline::before { display:none; }
-  .actions { flex-direction:column; align-items:stretch; }
-  .contact, .primary { justify-content:center; }
+  .contact { justify-content:center; }
   .mail { padding-left:0; }
   .metadata { gap:5px; }
   .job { padding-inline:15px; }

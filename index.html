@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="邵鑫，武汉大学电子科学与技术硕士研究生，研究语音唤醒与多说话人识别，以及遥感中的激光雷达弱信号探测、地形重建和海面重建。这里收录了我的实习经历、项目代码、论文和徒步照片。">
+  <link rel="canonical" href="https://sleepwalkingnote.github.io/">
+  <title>邵鑫 Xin Shao | 个人主页</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231754dc'/%3E%3Cpath d='M8 24 22 8M10 8l13 16' stroke='white' stroke-width='3.3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/allura.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-Github" viewBox="0 0 24 24"><path d="M9 22v-3.5c0-1 .1-1.5.6-2C6.1 16.1 3 14.8 3 9.8a5 5 0 0 1 1.4-3.6c-.3-.9-.4-2.4.1-3.7 1.6-.1 3.6 1.2 4.2 1.6a14 14 0 0 1 6.6 0c.6-.4 2.6-1.7 4.2-1.6.5 1.3.4 2.8.1 3.7A5 5 0 0 1 21 9.8c0 5-3.1 6.3-6.6 6.7.5.5.6 1 .6 2V22M9 19c-5.8 2-5.1-3-8-3"/></symbol>
+    <symbol id="i-Previous" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-Next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-GraduationCap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+    <symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-Expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></symbol>
+    <symbol id="i-ZoomIn" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="i-ZoomOut" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></symbol>
+    <symbol id="i-Trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+    <symbol id="i-Award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="i-CodeXml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+    <symbol id="i-Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+    <symbol id="i-ScrollText" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-Maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-Blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+  </svg>
+  <a class="skip" href="#about" data-en="Skip to content">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap navigation">
+      <a class="signature" href="#about" aria-label="邵鑫 · Xin Shao">Xin Shao</a>
+      <nav id="navigation" aria-label="主导航" data-aria="Main navigation">
+        <a href="#about" aria-current="location" data-en="About">关于我</a>
+        <a href="#experience" data-en="Experience">实习经历</a>
+        <a href="#research" data-en="Projects">项目经历</a>
+        <a href="#papers" data-en="Papers">学术论文</a>
+        <a href="#education" data-en="Education &amp; Honors">教育与荣誉</a>
+        <a href="#skills" data-en="Skills">专业技能</a>
+        <a href="#hiking" data-en="Hiking">个人爱好</a>
+      </nav>
+      <div class="utilities">
+        <button id="language" type="button" aria-label="Switch to English" data-aria="切换为中文">
+          <svg class="icon" aria-hidden="true"><use href="#i-Globe"/></svg><span data-en="中文">EN</span>
+        </button>
+        <button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" data-aria="Navigation menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-Menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="about" class="intro" aria-labelledby="person">
+      <div class="wrap intro-content">
+        <div class="intro-copy">
+          <h1 id="person"><span>邵鑫</span><span lang="en">Xin Shao</span></h1>
+          <div class="degree">
+            <svg class="icon" aria-hidden="true"><use href="#i-GraduationCap"/></svg>
+            <strong data-en="Wuhan University">武汉大学</strong>
+            <span class="discipline" data-en="Master’s student in Electronic Science and Technology">电子科学与技术硕士研究生</span>
+          </div>
+          <div class="bio">
+            <p data-en="I work on custom wake words and multi-speaker speech recognition.">我主要研究语音唤醒与多说话人识别。</p>
+            <p data-en="In remote sensing, I work on detecting weak LiDAR signals and reconstructing terrain and sea surfaces.">在遥感方面，我研究激光雷达弱信号探测、地形重建和海面重建。</p>
+          </div>
+          <div class="actions">
+            <a class="primary" href="assets/xin-shao-cv.pdf" download="邵鑫-个人简历.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-Download"/></svg><span data-en="CV (ZH)">下载简历</span>
+            </a>
+            <div class="contact">
+              <a class="mail" href="mailto:xin_shao03@163.com" aria-label="发送邮件至 xin_shao03@163.com" data-aria="Email xin_shao03@163.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-Mail"/></svg><span>xin_shao03@163.com</span>
+              </a>
+              <button class="copy" type="button" aria-label="复制邮箱地址" data-aria="Copy email address">
+                <svg class="icon" aria-hidden="true"><use href="#i-Copy"/></svg>
+              </button>
+              <span class="feedback" role="status"></span>
+            </div>
+            <a class="profile" href="https://github.com/SleepwalkingNote" target="_blank" rel="noopener noreferrer" aria-label="邵鑫的 GitHub 主页" data-aria="Xin Shao on GitHub">
+              <svg class="icon" aria-hidden="true"><use href="#i-Github"/></svg><span>GitHub</span>
+            </a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/xin-shao.jpeg" width="1280" height="1707" alt="邵鑫举着黄色问号方块的生活照" data-alt="Xin Shao holding a yellow question-mark block" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap block" aria-labelledby="internships">
+      <h2 id="internships"><span data-en="Experience">实习经历</span><small lang="en">Experience</small></h2>
+      <div class="jobs">
+        <article class="job">
+          <div class="company">
+            <div class="mark nio"><img width="426" height="395" src="assets/nio.png" alt=""></div>
+            <div>
+              <h3><span data-en="NIO">蔚来</span><small>NIO</small></h3>
+              <p data-en="Voice Wake-up · LLM Team">大模型团队 · 语音唤醒</p>
+            </div>
+          </div>
+          <div class="metadata">
+            <svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>
+            <span data-en="Oct – Dec 2026">2026.10 – 2026.12</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
+            <span data-en="Shanghai">上海</span>
+          </div>
+          <p class="outcome" data-en="For custom wake words, I used text matching to cut false activations from 11.49 to 3.91 per 10,000 examples.">为车载语音助手开发自定义唤醒词匹配模型，每万条测试样本的误唤醒次数从 11.49 降至 3.91。</p>
+          <button type="button" class="detail-link" data-detail="nio" aria-haspopup="dialog" aria-label="查看蔚来实习详情" data-aria="View NIO internship details">
+            <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
+          </button>
+        </article>
+        <article class="job">
+          <div class="company">
+            <div class="mark byte"><img width="710" height="122" src="assets/bytedance.png" alt=""></div>
+            <div>
+              <h3><span data-en="ByteDance">字节跳动</span><small>ByteDance</small></h3>
+              <p data-en="Model Operations · AI Automation">模型运营 · 智能提效</p>
+            </div>
+          </div>
+          <div class="metadata">
+            <svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>
+            <span data-en="Aug – Oct 2026">2026.08 – 2026.10</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
+            <span data-en="Chengdu">成都</span>
+          </div>
+          <p class="outcome" data-en="I built dialogue tagging workflows for five businesses and helped improve the support agent’s independent resolution rate by 8.3%.">为五个业务搭建商家会话打标流程，优化客服问题归因与回归评测，使独立解决率提升 8.3%。</p>
+          <button type="button" class="detail-link" data-detail="byte" aria-haspopup="dialog" aria-label="查看字节跳动实习详情" data-aria="View ByteDance internship details">
+            <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
+          </button>
+        </article>
+        <article class="job">
+          <div class="company">
+            <div class="mark fly"><img width="583" height="169" src="assets/iflytek.png" alt=""></div>
+            <div>
+              <h3><span data-en="iFLYTEK">科大讯飞</span><small>iFLYTEK</small></h3>
+              <p data-en="Speech Algorithm Engineer">语音算法工程师</p>
+            </div>
+          </div>
+          <div class="metadata">
+            <svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>
+            <span data-en="Jan – Apr 2026">2026.01 – 2026.04</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
+            <span data-en="Hefei">合肥</span>
+          </div>
+          <p class="outcome" data-en="I trained a sound classifier and built a streaming voice activity detection SDK. The detector reached a frame-level F1 of 0.971 on an in-domain test set.">训练声音分类模型，将流式人声检测网络封装为 SDK。在同域留出集上，人声帧级 F₁ 达到 0.971。</p>
+          <button type="button" class="detail-link" data-detail="fly" aria-haspopup="dialog" aria-label="查看科大讯飞实习详情" data-aria="View iFLYTEK internship details">
+            <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
+          </button>
+        </article>
+      </div>
+    </section>
+    <section id="research" class="research block" aria-labelledby="projects">
+      <div class="wrap">
+        <h2 id="projects"><span data-en="Projects">项目经历</span><small lang="en">Projects</small></h2>
+        <article class="study">
+          <div class="study-copy">
+            <div class="project-meta"><strong>AutoArk</strong><span data-en="May – Jul 2026">2026.05 – 2026.07</span></div>
+            <h3 data-en="Multi-speaker speech recognition and diarization">多说话人语音识别与说话人分离</h3>
+            <p data-en="I fine-tuned MOSS to transcribe meetings with speaker labels and timestamps. I used ReDimNet2 speaker embeddings, FiLM and a gated acoustic skip connection to help distinguish speakers during overlapping speech.">在多人交谈的会议中，我用 MOSS 同时预测文本、说话人标签和时间戳。通过 ReDimNet2 提取声纹，结合 FiLM 和门控声学跳连，帮助模型区分同时发言的说话人。</p>
+            <p data-en="I combined real meetings with simulated conversations from podcasts, then used DPO and segment-level cross-entropy to improve speaker attribution.">我用真实会议和播客合成对话构建训练样本，结合 DPO 与片段级交叉熵训练，改善跨片段的说话人归属。</p>
+            <dl class="results">
+              <div><dt data-en="Meeting cpCER">整会字符错误率 cpCER</dt><dd><strong>15.487%</strong><span data-en="from 17.006%">原为 17.006%</span></dd></div>
+              <div><dt data-en="Diarization error rate">说话人分离错误率 DER</dt><dd><strong>13.546%</strong><span data-en="from 16.183%">原为 16.183%</span></dd></div>
+              <div><dt data-en="Deletion rate during overlap">重叠语音漏字率</dt><dd><strong>15.904%</strong><span data-en="from 21.786%">原为 21.786%</span></dd></div>
+              <div><dt data-en="Character recall during overlap">重叠语音字符召回率</dt><dd><strong>73.807%</strong><span data-en="from 69.709%">原为 69.709%</span></dd></div>
+            </dl>
+            <a class="repository" href="https://github.com/SleepwalkingNote/TwinScale-ASR" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-Github"/></svg><span data-en="TwinScale-ASR on GitHub">TwinScale-ASR 项目代码</span>
+            </a>
+          </div>
+          <figure class="figure">
+            <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大 MOSS 架构图" data-aria="Enlarge the MOSS architecture">
+              <img src="assets/moss.png" width="1600" height="731" loading="lazy" alt="MOSS 说话人条件模型、分说话人 FiLM 调制与门控声学跳连" data-alt="Speaker-conditioned MOSS, speaker-wise FiLM and gated acoustic skip connections">
+              <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
+            </button>
+            <figcaption data-en="Speaker-conditioned MOSS with FiLM and gated acoustic skip">MOSS 架构、说话人条件调制与门控声学跳连</figcaption>
+          </figure>
+        </article>
+        <article class="study">
+          <div class="study-copy">
+            <div class="project-meta"><strong data-en="Airborne LiDAR">机载激光雷达</strong></div>
+            <h3 data-en="Sea surface reconstruction and wave parameter estimation from sparse airborne LiDAR">稀疏机载激光雷达点云的海面重建与波浪参数反演</h3>
+            <p data-en="I used a single sparse point cloud to reconstruct sea surface elevation and estimate significant wave height, peak wavelength and the principal propagation axis. The model fuses local interpolation estimates and uses spatial spectra and window statistics to estimate the wave parameters.">我用单帧稀疏点云重建海面高程，并估计有效波高、峰值波长和主传播轴。模型融合多种局部插值结果，用窗口统计量和空间频谱提取波浪参数。</p>
+            <p data-en="Across ten MASS observation windows, mean elevation RMSE was 8.34% lower than ordinary kriging. I used matched Wave Glider observations to evaluate the wave parameters.">在 MASS 的 10 个实测窗口中，高程重建的平均 RMSE 比普通克里金插值低 8.34%。波浪参数采用配对的波浪滑翔器观测值评估。</p>
+            <dl class="results">
+              <div><dt data-en="Mean elevation RMSE">平均高程 RMSE</dt><dd><strong>0.08908 m</strong></dd></div>
+              <div><dt data-en="Significant wave height MAE">有效波高 MAE</dt><dd><strong>0.142 m</strong></dd></div>
+            </dl>
+          </div>
+          <figure class="figure" data-label="MASS">
+            <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选海面重建图" data-aria="Enlarge the sea surface figure">
+              <img src="assets/sea-model.png" width="1161" height="662" loading="lazy" alt="单帧激光雷达点云的海面高程重建与波高、波长和主传播轴估计网络" data-alt="Sea surface reconstruction and estimation of wave height, wavelength and propagation axis">
+              <img hidden src="assets/sea-height.png" width="3900" height="3210" loading="lazy" alt="MASS 实测窗口 07 的参考与重建海面高程，以及十个窗口的误差分布" data-alt="Observed and reconstructed elevations in MASS window 07 with the error distribution across ten windows">
+              <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
+            </button>
+            <figcaption class="figure-switch">
+              <button type="button" aria-pressed="true" data-en="Model architecture">模型架构</button>
+              <button type="button" aria-pressed="false" data-en="Elevation and errors">重建与误差</button>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <section id="papers" class="wrap block" aria-labelledby="paper-title">
+      <h2 id="paper-title"><span data-en="Papers">学术论文</span><small lang="en">Papers</small></h2>
+      <article class="study paper">
+        <div class="study-copy">
+          <h3 class="paper-zh">非均匀稀疏光子数据的数字高程模型生成</h3>
+          <h4 lang="en">DEM Generation Algorithm from Non-uniform Sparse Photons for Future Ten-to-hundred-beam Spaceborne Photon-counting Lidars</h4>
+          <p data-en="We developed an adaptive morphological gridding algorithm for sparse, unevenly distributed photons. We tested it on simulated multi-beam observations over ten plains and mountain regions derived from USGS 3DEP data.">针对光子分布稀疏、沿轨和跨轨密度不均的问题，我们用自适应形态学方法生成数字高程模型（DEM）。基于 USGS 3DEP 数据，在 10 个平原和山地区域开展多波束仿真实验。</p>
+          <dl class="results">
+            <div><dt data-en="Mean DEM RMSE">平均高程 RMSE</dt><dd><strong>2.08 m</strong></dd></div>
+            <div><dt data-en="Morphological reconstruction (MRM)">对比方法 MRM</dt><dd><strong class="baseline">2.87 m</strong></dd></div>
+          </dl>
+        </div>
+        <figure class="figure" data-label="DEM">
+          <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选地形重建图" data-aria="Enlarge the DEM figure">
+            <img src="assets/dem-reconstruction.jpeg" width="1528" height="923" loading="lazy" alt="第 4 区域的输入光子、参考地形和四种方法重建的 DEM 对比" data-alt="Region 4 photon input, reference terrain and four DEM reconstructions">
+            <img hidden src="assets/dem-process.jpeg" width="2337" height="2310" loading="lazy" alt="第 4 区域从高程缩放到空洞填补及平滑的九个步骤" data-alt="Nine steps in DEM gridding, including dilation, void filling and smoothing">
+            <img hidden src="assets/dem-intervals.png" width="896" height="640" loading="lazy" alt="跨轨间隔由 10 米增至 60 米时的输入光子和地形重建结果" data-alt="Input photons and reconstructed terrain at cross-track intervals of 10–60 m">
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
+          </button>
+          <figcaption class="figure-switch">
+            <button type="button" aria-pressed="true" data-en="Comparison">重建对比</button>
+            <button type="button" aria-pressed="false" data-en="Gridding">生成过程</button>
+            <button type="button" aria-pressed="false" data-en="Track spacing">跨轨间隔</button>
+          </figcaption>
+        </figure>
+      </article>
+      <article class="study paper">
+        <div class="study-copy">
+          <h3 class="paper-zh">多波束星载光子计数激光雷达信号提取</h3>
+          <h4 lang="en">MSPE-Net: Signal Extraction for Multi-Beam Spaceborne Photon-Counting Lidar</h4>
+          <p data-en="MSPE-Net uses semantic-aware gating to separate signal photons from background noise. We evaluated the network on repeat-pass ICESat-2 observations in ten regions spanning mountains, polar terrain, forests, cities and coasts.">MSPE-Net 通过语义感知门控区分信号光子与背景噪声。我们利用 ICESat-2 的重复观测数据，在 10 个区域测试，覆盖山地、极地、森林、城市和海岸五类地形。</p>
+          <dl class="results three">
+            <div><dt data-en="Macro F1">宏平均 F₁</dt><dd><strong>0.979</strong></dd></div>
+            <div><dt data-en="Macro recall">宏平均召回率</dt><dd><strong>0.985</strong></dd></div>
+            <div><dt data-en="Macro precision">宏平均精确率</dt><dd><strong>0.974</strong></dd></div>
+          </dl>
+          <a class="repository" href="https://github.com/SleepwalkingNote/MSPE-Net" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-Github"/></svg><span data-en="MSPE-Net code, weights and data on GitHub">MSPE-Net 代码、权重与数据</span>
+          </a>
+        </div>
+        <figure class="figure" data-label="MSPE-Net">
+          <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选 MSPE-Net 研究图" data-aria="Enlarge the MSPE-Net figure">
+            <img src="assets/mspe-net.png" width="6054" height="2402" loading="lazy" alt="MSPE-Net 编码器、跳跃连接和语义感知门控解码器" data-alt="MSPE-Net encoder, skip connections and decoder with semantic-aware gating">
+            <img hidden src="assets/mspe-tracks.png" width="2121" height="1677" loading="lazy" alt="输入轨道数从 1 增至 5 时，五类地形的 F1 分数变化" data-alt="F1 scores by terrain type with one to five input tracks">
+            <img hidden src="assets/terrain.png" width="2100" height="1104" loading="lazy" alt="山地和极地数字高程模型及 ICESat-2 多轨道聚合示例" data-alt="Terrain elevations and ICESat-2 tracks in mountain and polar regions">
+            <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
+          </button>
+          <figcaption class="figure-switch">
+            <button type="button" aria-pressed="true" data-en="Architecture">模型架构</button>
+            <button type="button" aria-pressed="false" data-en="F1 scores">检测性能</button>
+            <button type="button" aria-pressed="false" data-en="Terrain">测试地形</button>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+    <section id="education" class="wrap block" aria-labelledby="degrees">
+      <h2 id="degrees"><span data-en="Education &amp; Honors">教育与荣誉</span><small lang="en">Education &amp; Honors</small></h2>
+      <div class="academics">
+        <div class="university">
+          <div class="school">
+            <div class="seal"><img src="assets/whu.png" alt="" width="797" height="276" loading="lazy"></div>
+            <div>
+              <h3 data-en="Wuhan University">武汉大学</h3>
+              <span data-en="Wuhan, China">Wuhan University</span>
+            </div>
+          </div>
+          <div class="program">
+            <h4 data-en="Master’s in Electronic Science and Technology">电子科学与技术 · 硕士研究生</h4>
+            <p data-en="Sep 2025 – Jun 2028 (expected)">2025.09 – 2028.06（预计）</p>
+          </div>
+          <div class="program">
+            <h4 data-en="Bachelor’s in Electronic Information (Zhuguang Innovation Class)">电子信息（逐光创新班） · 本科</h4>
+            <p data-en="Sep 2021 – Jun 2025 · GPA rank 4/82">2021.09 – 2025.06　绩点排名 4/82</p>
+          </div>
+        </div>
+        <ul class="awards">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-Trophy"/></svg>
+            <div>
+              <h3 data-en="National Second Prize · Huawei Cup">“华为杯”中国研究生数学建模竞赛全国二等奖</h3>
+              <p data-en="At the 2026 China Graduate Mathematical Contest in Modeling, we combined a mixture of experts with interpretable Volterra modeling for multimodal emotion recognition.">2026 年 9 月，采用混合专家与 Volterra 可解释建模方法，研究复杂场景下的多模态情感识别。</p>
+            </div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-Award"/></svg>
+            <div><h3 data-en="First-class scholarship for incoming graduate students">研究生新生一等奖学金</h3><p data-en="My undergraduate GPA ranked in the top 5% of my program.">本科绩点位列专业前 5%。</p></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-ScrollText"/></svg>
+            <div><h3 data-en="Outstanding undergraduate thesis">优秀本科毕业设计</h3><p data-en="I also received a scholarship and the university’s Outstanding Student award each academic year.">本科每学年均获奖学金，并获评校级优秀学生。</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="skills" class="wrap block" aria-labelledby="toolkit">
+      <h2 id="toolkit"><span data-en="Skills">专业技能</span><small lang="en">Skills</small></h2>
+      <dl class="skills">
+        <div>
+          <dt><svg class="icon" aria-hidden="true"><use href="#i-CodeXml"/></svg><span data-en="Programming">编程与工程</span></dt>
+          <dd data-en="Python, MATLAB, PyTorch, Linux and Git. Familiar with C and C++.">熟练使用 Python、MATLAB、PyTorch、Linux 和 Git，熟悉 C/C++。</dd>
+        </div>
+        <div>
+          <dt><svg class="icon" aria-hidden="true"><use href="#i-Network"/></svg><span data-en="Deep learning">深度学习</span></dt>
+          <dd data-en="CNNs, TCNs, Transformers, vision-language models and vision-language-action models.">熟悉 CNN、TCN、Transformer、视觉语言模型与视觉语言动作模型。</dd>
+        </div>
+        <div>
+          <dt><svg class="icon" aria-hidden="true"><use href="#i-Layers"/></svg><span data-en="Model training">模型训练</span></dt>
+          <dd data-en="Supervised fine-tuning, LoRA and DPO. Basic knowledge of PPO and GRPO.">熟练使用 SFT 和 LoRA 微调，实践过 DPO，了解 PPO 和 GRPO。</dd>
+        </div>
+        <div>
+          <dt><svg class="icon" aria-hidden="true"><use href="#i-Blocks"/></svg><span data-en="LLM applications">大模型应用</span></dt>
+          <dd data-en="Prompt and context engineering, retrieval-augmented generation, LangGraph and LangChain.">熟悉提示词与上下文工程、检索增强生成（RAG）、LangGraph 和 LangChain。</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="hiking" class="wrap block" aria-labelledby="hiking-title">
+      <h2 id="hiking-title"><span data-en="Hiking">个人爱好</span><small lang="en">Hiking</small></h2>
+      <p data-en="I love hiking. These photos follow the trails I’ve walked, from the meadows of Mount Wutai to the coast along the MacLehose Trail.">我喜欢徒步，走过五台山的草甸、希尔基斯朵的山谷，也沿着麦理浩径走到海边。</p>
+      <div class="trails">
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看五台山徒步照片" data-aria="View hiking photo from Mount Wutai">
+            <img src="assets/hiking/wutai.jpg" width="1280" height="1707" alt="背着绿色背包走在五台山起伏的草甸上" data-alt="Hiking the grassy ridgeline of Mount Wutai with a green backpack" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Wutai">五台山</span></figcaption>
+        </figure>
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看南太行徒步照片" data-aria="View hiking photo from Southern Taihang Mountains">
+            <img src="assets/hiking/taihang.jpg" width="1280" height="1707" alt="在南太行的岩台上休息，远处的山崖隐在雾中" data-alt="Resting on a rock ledge above misty cliffs in the southern Taihang Mountains" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Southern Taihang Mountains">南太行</span></figcaption>
+        </figure>
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看希尔基斯朵徒步照片" data-aria="View hiking photo from Xi’erjisiduo">
+            <img src="assets/hiking/xierjisiduo.jpg" width="1279" height="1706" alt="沿着希尔基斯朵山谷中的碎石坡向上走" data-alt="Climbing the rocky slope above the valley at Xi’erjisiduo" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Xi’erjisiduo">希尔基斯朵</span></figcaption>
+        </figure>
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看萨武神山徒步照片" data-aria="View hiking photo from Mount Sawu">
+            <img src="assets/hiking/sawu.jpg" width="1206" height="1972" alt="萨武神山的雪地里，红色冲锋衣的帽檐上落满了雪" data-alt="Snow on the hood of my red jacket on Mount Sawu" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Sawu">萨武神山</span></figcaption>
+        </figure>
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看武功山徒步照片" data-aria="View hiking photo from Mount Wugong">
+            <img src="assets/hiking/wugong.jpg" width="1276" height="958" alt="穿着黄色外套望向武功山层叠的山脊" data-alt="Looking out at the ridges of Mount Wugong in a yellow jacket" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Wugong">武功山</span></figcaption>
+        </figure>
+        <figure>
+          <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看麦理浩径徒步照片" data-aria="View hiking photo from MacLehose Trail">
+            <img src="assets/hiking/maclehose.jpg" width="1280" height="1706" alt="在海边的麦理浩径木牌旁留影" data-alt="Posing by the MacLehose Trail sign on the beach" loading="lazy" decoding="async">
+          </button>
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="MacLehose Trail">麦理浩径</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bottom">
+      <span data-en="© 2026 Xin Shao">© 2026 邵鑫 Xin Shao</span>
+      <a href="mailto:xin_shao03@163.com">xin_shao03@163.com</a>
+      <button class="credits" type="button" aria-haspopup="dialog" data-en="Illustration credits">插画署名</button>
+    </div>
+  </footer>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title"></h2>
+      <button class="close" type="button" aria-label="关闭" data-aria="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></button>
+    </div>
+    <div class="detail-body"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="dialog-head">
+      <h2 id="figure-title" aria-live="polite"></h2>
+      <div class="zoom-tools">
+        <div class="photo-controls" hidden>
+          <button type="button" data-step="-1" aria-label="上一张" data-aria="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-Previous"/></svg></button>
+          <span class="photo-counter"></span>
+          <button type="button" data-step="1" aria-label="下一张" data-aria="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-Next"/></svg></button>
+        </div>
+        <button type="button" data-zoom="-1" aria-label="缩小" data-aria="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-ZoomOut"/></svg></button>
+        <button type="button" data-zoom="0" aria-label="适应窗口" data-aria="Fit to window"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"/></svg></button>
+        <button type="button" data-zoom="1" aria-label="放大" data-aria="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"/></svg></button>
+        <button class="close" type="button" aria-label="关闭" data-aria="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></button>
+      </div>
+    </div>
+    <div class="image-area" tabindex="0"><img alt="" draggable="false"></div>
+  </dialog>
+  <template id="art-credit">
+    <p class="zh">首页水彩插画由 AI 参考 Howchou 的摄影作品《<a href="https://commons.wikimedia.org/wiki/File:Wuhan_University_Old_Library.jpg" target="_blank" rel="noopener">Wuhan University Old Library</a>》创作，调整了构图，加入了樱花和山景。<a href="assets/campus.png" target="_blank" rel="noopener">改编插画</a>与原作均采用 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 许可。</p>
+    <p class="en">The <a href="assets/campus.png" target="_blank" rel="noopener">campus watercolor</a> is an AI-assisted adaptation of <a href="https://commons.wikimedia.org/wiki/File:Wuhan_University_Old_Library.jpg" target="_blank" rel="noopener">Wuhan University Old Library</a> by Howchou. It changes the framing and adds cherry blossoms and hills. Both the illustration and the photograph are licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+  </template>
+</body>
+</html>
+

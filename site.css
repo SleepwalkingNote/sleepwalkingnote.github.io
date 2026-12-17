@@ -34,6 +34,7 @@ body { overflow-wrap: break-word; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; background: none; font: inherit; border: 0; padding: 0; cursor: pointer; }
 img { display: block; }
+picture { display: contents; }
 [hidden] { display: none !important; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #1d63ea; outline-offset: 4px; }
@@ -90,7 +91,7 @@ nav a[aria-current]::after {
   z-index: -1;
   position: absolute;
   inset: 0;
-  background: url("assets/campus.png") right bottom / auto 100% no-repeat;
+  background: url("assets/preview/campus-1360.webp") right bottom / auto 100% no-repeat;
   mask-image: linear-gradient(to right,transparent 30%,#000 62%);
   mix-blend-mode: multiply;
 }
@@ -255,7 +256,7 @@ html[lang=en] .paper h4 { margin: 9px 0; font-size: 1.35rem; color: var(--ink); 
 .school { display: flex; gap: 16px; align-items: center; }
 .school h3 { font-size: 1.4rem; line-height: 1.5; }
 .school span { color: var(--muted); }
-.seal { width: 66px; overflow: hidden; flex: none; }
+.seal { width: 66px; height: 66px; overflow: hidden; flex: none; }
 .seal img { height: 66px; width: auto; }
 .program { margin-top: 25px; }
 .program h4, .awards h3, .skills dt { font-size: 1.1rem; font-weight: 700; line-height: 1.55; }
@@ -422,7 +423,7 @@ dialog[open] { animation: appear .2s ease-out; }
   :root { --header: 64px; }
   .wrap { width: 88%; }
   .intro { background: linear-gradient(165deg,#f0f7ff,#f9fbff); }
-  .intro::before { top:0; bottom:auto; left:0; height: clamp(235px,50vw,294px); background-position:right top; background-size:auto 100%; mask-image:linear-gradient(to bottom, #000 65%,transparent); }
+  .intro::before { top:0; bottom:auto; left:0; height: clamp(235px,50vw,294px); background-image:url("assets/preview/campus-720.webp"); background-position:right top; background-size:auto 100%; mask-image:linear-gradient(to bottom, #000 65%,transparent); }
   .intro-content { grid-template-columns: 1fr; padding-block: 26px 45px; }
   .intro-copy { max-width: none; }
   .portrait { grid-row: 1; justify-self: start; width: clamp(156px,35vw,205px); transform: rotate(-2.5deg); border-radius: 19px; border-width: 5px; margin: 2px 0 26px 3px; }

@@ -11,6 +11,25 @@ const sections = links.map(link => one(link.hash));
 const header = one("header");
 let english = false;
 
+// Defer offscreen images until just before they come into view.
+// Without JavaScript or an observer, the native lazy loading hints still apply.
+if ("IntersectionObserver" in window) {
+  const near = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const box = entry.target;
+      for (const picture of all("picture", box)) picture.hidden = false;
+      near.unobserve(box);
+    }
+  }, {rootMargin:"420px 0px"});
+  for (const box of all(".zoom, .trail-photo, .seal")) {
+    if (box.getBoundingClientRect().top > innerHeight + 420) {
+      for (const picture of all("picture", box)) picture.hidden = true;
+      near.observe(box);
+    }
+  }
+}
+
 function setMenu(open) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
@@ -206,6 +225,14 @@ const enlarged = one("img", area);
 const photos = all(".trail-photo");
 const photoControls = one(".photo-controls");
 let photoIndex = -1;
+let fullSizeRequest;
+function cancelFullSize() {
+  if (!fullSizeRequest) return;
+  fullSizeRequest.onload = fullSizeRequest.onerror = null;
+  fullSizeRequest.removeAttribute("src");
+  fullSizeRequest = null;
+}
+viewer.addEventListener("close", cancelFullSize);
 const zoomLevels = [1,1.5,2,3,4,5,6];
 let zoomIndex = 0;
 function scaleFigure(index) {
@@ -234,7 +261,21 @@ function showImage(button) {
   one(".photo-counter").textContent = photoIndex >= 0 ? (photoIndex + 1) + " / " + photos.length : "";
   one("#figure-title").textContent = title ? figure.dataset.label + " · " + title.textContent : one("figcaption",figure).textContent;
   enlarged.alt = image.alt;
-  enlarged.src = image.src;
+  cancelFullSize();
+  // Show the cached preview instantly. Replace it only after the original decodes.
+  enlarged.src = image.currentSrc || image.src;
+  if (enlarged.src !== image.src) {
+    const original = fullSizeRequest = new Image();
+    original.decoding = "async";
+    original.src = image.src;
+    const swap = () => {
+      if (fullSizeRequest !== original || !viewer.open) return;
+      enlarged.src = original.src;
+      fullSizeRequest = null;
+    };
+    if (original.decode) original.decode().then(swap).catch(() => {});
+    else original.onload = swap;
+  }
   enlarged.dataset.ratio = image.getAttribute("width") / image.getAttribute("height");
   enlarged.style.aspectRatio = image.getAttribute("width") + " / " + image.getAttribute("height");
   enlarged.style.width = "100%";

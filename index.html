@@ -8,10 +8,12 @@
   <link rel="canonical" href="https://sleepwalkingnote.github.io/">
   <title>邵鑫 Xin Shao | 个人主页</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231754dc'/%3E%3Cpath d='M8 24 22 8M10 8l13 16' stroke='white' stroke-width='3.3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/preview/campus-720.webp" as="image" type="image/webp" media="(max-width: 740px)" fetchpriority="high">
+  <link rel="preload" href="assets/preview/campus-1360.webp" as="image" type="image/webp" media="(min-width: 741px)" fetchpriority="high">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/allura.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -97,7 +99,7 @@
           </div>
         </div>
         <div class="portrait">
-          <img src="assets/xin-shao.jpeg" width="1280" height="1707" alt="邵鑫举着黄色问号方块的生活照" data-alt="Xin Shao holding a yellow question-mark block" fetchpriority="high">
+          <picture><source type="image/webp" media="(max-width: 740px)" srcset="assets/preview/xin-shao-400.webp"><source type="image/webp" srcset="assets/preview/xin-shao-400.webp, assets/preview/xin-shao-720.webp 2x"><img decoding="async" src="assets/xin-shao.jpeg" width="1280" height="1707" alt="邵鑫举着黄色问号方块的生活照" data-alt="Xin Shao holding a yellow question-mark block" fetchpriority="high"></picture>
         </div>
       </div>
     </section>
@@ -107,7 +109,7 @@
       <div class="jobs">
         <article class="job">
           <div class="company">
-            <div class="mark nio"><img width="426" height="395" src="assets/nio.png" alt=""></div>
+            <div class="mark nio"><picture><source type="image/webp" srcset="assets/preview/nio-104.webp"><img decoding="async" width="426" height="395" src="assets/nio.png" alt=""></picture></div>
             <div>
               <h3><span data-en="NIO">蔚来</span><small>NIO</small></h3>
               <p data-en="Voice Wake-up · LLM Team">大模型团队 · 语音唤醒</p>
@@ -126,7 +128,7 @@
         </article>
         <article class="job">
           <div class="company">
-            <div class="mark byte"><img width="710" height="122" src="assets/bytedance.png" alt=""></div>
+            <div class="mark byte"><picture><source type="image/webp" srcset="assets/preview/bytedance-520.webp"><img decoding="async" width="710" height="122" src="assets/bytedance.png" alt=""></picture></div>
             <div>
               <h3><span data-en="ByteDance">字节跳动</span><small>ByteDance</small></h3>
               <p data-en="Model Operations · AI Automation">模型运营 · 智能提效</p>
@@ -145,7 +147,7 @@
         </article>
         <article class="job">
           <div class="company">
-            <div class="mark fly"><img width="583" height="169" src="assets/iflytek.png" alt=""></div>
+            <div class="mark fly"><picture><source type="image/webp" srcset="assets/preview/iflytek-268.webp"><img decoding="async" width="583" height="169" src="assets/iflytek.png" alt=""></picture></div>
             <div>
               <h3><span data-en="iFLYTEK">科大讯飞</span><small>iFLYTEK</small></h3>
               <p data-en="Speech Algorithm Engineer">语音算法工程师</p>
@@ -185,7 +187,7 @@
           </div>
           <figure class="figure">
             <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大 MOSS 架构图" data-aria="Enlarge the MOSS architecture">
-              <img src="assets/moss.png" width="1600" height="731" loading="lazy" alt="MOSS 说话人条件模型、分说话人 FiLM 调制与门控声学跳连" data-alt="Speaker-conditioned MOSS, speaker-wise FiLM and gated acoustic skip connections">
+              <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/moss-640.webp 640w, assets/preview/moss-1080.webp 1080w"><img decoding="async" src="assets/moss.png" width="1600" height="731" loading="lazy" fetchpriority="low" alt="MOSS 说话人条件模型、分说话人 FiLM 调制与门控声学跳连" data-alt="Speaker-conditioned MOSS, speaker-wise FiLM and gated acoustic skip connections"></picture>
               <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
             </button>
             <figcaption data-en="Speaker-conditioned MOSS with FiLM and gated acoustic skip">MOSS 架构、说话人条件调制与门控声学跳连</figcaption>
@@ -204,8 +206,8 @@
           </div>
           <figure class="figure" data-label="MASS">
             <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选海面重建图" data-aria="Enlarge the sea surface figure">
-              <img src="assets/sea-model.png" width="1161" height="662" loading="lazy" alt="单帧激光雷达点云的海面高程重建与波高、波长和主传播轴估计网络" data-alt="Sea surface reconstruction and estimation of wave height, wavelength and propagation axis">
-              <img hidden src="assets/sea-height.png" width="3900" height="3210" loading="lazy" alt="MASS 实测窗口 07 的参考与重建海面高程，以及十个窗口的误差分布" data-alt="Observed and reconstructed elevations in MASS window 07 with the error distribution across ten windows">
+              <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/sea-model-640.webp 640w, assets/preview/sea-model-1080.webp 1080w"><img decoding="async" src="assets/sea-model.png" width="1161" height="662" loading="lazy" fetchpriority="low" alt="单帧激光雷达点云的海面高程重建与波高、波长和主传播轴估计网络" data-alt="Sea surface reconstruction and estimation of wave height, wavelength and propagation axis"></picture>
+              <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/sea-height-640.webp 640w, assets/preview/sea-height-1080.webp 1080w"><img decoding="async" hidden src="assets/sea-height.png" width="3900" height="3210" loading="lazy" fetchpriority="low" alt="MASS 实测窗口 07 的参考与重建海面高程，以及十个窗口的误差分布" data-alt="Observed and reconstructed elevations in MASS window 07 with the error distribution across ten windows"></picture>
               <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
             </button>
             <figcaption class="figure-switch">
@@ -230,9 +232,9 @@
         </div>
         <figure class="figure" data-label="DEM">
           <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选地形重建图" data-aria="Enlarge the DEM figure">
-            <img src="assets/dem-reconstruction.jpeg" width="1528" height="923" loading="lazy" alt="第 4 区域的输入光子、参考地形和四种方法重建的 DEM 对比" data-alt="Region 4 photon input, reference terrain and four DEM reconstructions">
-            <img hidden src="assets/dem-process.jpeg" width="2337" height="2310" loading="lazy" alt="第 4 区域从高程缩放到空洞填补及平滑的九个步骤" data-alt="Nine steps in DEM gridding, including dilation, void filling and smoothing">
-            <img hidden src="assets/dem-intervals.png" width="896" height="640" loading="lazy" alt="跨轨间隔由 10 米增至 60 米时的输入光子和地形重建结果" data-alt="Input photons and reconstructed terrain at cross-track intervals of 10–60 m">
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/dem-reconstruction-640.webp 640w, assets/preview/dem-reconstruction-1080.webp 1080w"><img decoding="async" src="assets/dem-reconstruction.jpeg" width="1528" height="923" loading="lazy" fetchpriority="low" alt="第 4 区域的输入光子、参考地形和四种方法重建的 DEM 对比" data-alt="Region 4 photon input, reference terrain and four DEM reconstructions"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/dem-process-640.webp 640w, assets/preview/dem-process-1080.webp 1080w"><img decoding="async" hidden src="assets/dem-process.jpeg" width="2337" height="2310" loading="lazy" fetchpriority="low" alt="第 4 区域从高程缩放到空洞填补及平滑的九个步骤" data-alt="Nine steps in DEM gridding, including dilation, void filling and smoothing"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/dem-intervals-640.webp 640w, assets/preview/dem-intervals-1080.webp 896w"><img decoding="async" hidden src="assets/dem-intervals.png" width="896" height="640" loading="lazy" fetchpriority="low" alt="跨轨间隔由 10 米增至 60 米时的输入光子和地形重建结果" data-alt="Input photons and reconstructed terrain at cross-track intervals of 10–60 m"></picture>
             <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
           </button>
           <figcaption class="figure-switch">
@@ -258,9 +260,9 @@
         </div>
         <figure class="figure" data-label="MSPE-Net">
           <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选 MSPE-Net 研究图" data-aria="Enlarge the MSPE-Net figure">
-            <img src="assets/mspe-net.png" width="6054" height="2402" loading="lazy" alt="MSPE-Net 编码器、跳跃连接和语义感知门控解码器" data-alt="MSPE-Net encoder, skip connections and decoder with semantic-aware gating">
-            <img hidden src="assets/mspe-tracks.png" width="2121" height="1677" loading="lazy" alt="输入轨道数从 1 增至 5 时，五类地形的 F1 分数变化" data-alt="F1 scores by terrain type with one to five input tracks">
-            <img hidden src="assets/terrain.png" width="2100" height="1104" loading="lazy" alt="山地和极地数字高程模型及 ICESat-2 多轨道聚合示例" data-alt="Terrain elevations and ICESat-2 tracks in mountain and polar regions">
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-net-640.webp 640w, assets/preview/mspe-net-1080.webp 1080w"><img decoding="async" src="assets/mspe-net.png" width="6054" height="2402" loading="lazy" fetchpriority="low" alt="MSPE-Net 编码器、跳跃连接和语义感知门控解码器" data-alt="MSPE-Net encoder, skip connections and decoder with semantic-aware gating"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-tracks-640.webp 640w, assets/preview/mspe-tracks-1080.webp 1080w"><img decoding="async" hidden src="assets/mspe-tracks.png" width="2121" height="1677" loading="lazy" fetchpriority="low" alt="输入轨道数从 1 增至 5 时，五类地形的 F1 分数变化" data-alt="F1 scores by terrain type with one to five input tracks"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/terrain-640.webp 640w, assets/preview/terrain-1080.webp 1080w"><img decoding="async" hidden src="assets/terrain.png" width="2100" height="1104" loading="lazy" fetchpriority="low" alt="山地和极地数字高程模型及 ICESat-2 多轨道聚合示例" data-alt="Terrain elevations and ICESat-2 tracks in mountain and polar regions"></picture>
             <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
           </button>
           <figcaption class="figure-switch">
@@ -276,7 +278,7 @@
       <div class="academics">
         <div class="university">
           <div class="school">
-            <div class="seal"><img src="assets/whu.png" alt="" width="797" height="276" loading="lazy"></div>
+            <div class="seal"><picture><source type="image/webp" srcset="assets/preview/whu-396.webp"><img decoding="async" src="assets/whu.png" alt="" width="797" height="276" loading="lazy" fetchpriority="low"></picture></div>
             <div>
               <h3 data-en="Wuhan University">武汉大学</h3>
               <span data-en="Wuhan, China">Wuhan University</span>
@@ -337,37 +339,37 @@
       <div class="trails">
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看五台山徒步照片" data-aria="View hiking photo from Mount Wutai">
-            <img src="assets/hiking/wutai.jpg" width="1280" height="1707" alt="背着绿色背包走在五台山起伏的草甸上" data-alt="Hiking the grassy ridgeline of Mount Wutai with a green backpack" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 360px" srcset="assets/preview/wutai-360.webp 360w, assets/preview/wutai-768.webp 768w"><img src="assets/hiking/wutai.jpg" width="1280" height="1707" alt="背着绿色背包走在五台山起伏的草甸上" data-alt="Hiking the grassy ridgeline of Mount Wutai with a green backpack" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Wutai">五台山</span></figcaption>
         </figure>
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看南太行徒步照片" data-aria="View hiking photo from Southern Taihang Mountains">
-            <img src="assets/hiking/taihang.jpg" width="1280" height="1707" alt="在南太行的岩台上休息，远处的山崖隐在雾中" data-alt="Resting on a rock ledge above misty cliffs in the southern Taihang Mountains" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 360px" srcset="assets/preview/taihang-360.webp 360w, assets/preview/taihang-768.webp 768w"><img src="assets/hiking/taihang.jpg" width="1280" height="1707" alt="在南太行的岩台上休息，远处的山崖隐在雾中" data-alt="Resting on a rock ledge above misty cliffs in the southern Taihang Mountains" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Southern Taihang Mountains">南太行</span></figcaption>
         </figure>
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看希尔基斯朵徒步照片" data-aria="View hiking photo from Xi’erjisiduo">
-            <img src="assets/hiking/xierjisiduo.jpg" width="1279" height="1706" alt="沿着希尔基斯朵山谷中的碎石坡向上走" data-alt="Climbing the rocky slope above the valley at Xi’erjisiduo" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 360px" srcset="assets/preview/xierjisiduo-360.webp 360w, assets/preview/xierjisiduo-768.webp 768w"><img src="assets/hiking/xierjisiduo.jpg" width="1279" height="1706" alt="沿着希尔基斯朵山谷中的碎石坡向上走" data-alt="Climbing the rocky slope above the valley at Xi’erjisiduo" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Xi’erjisiduo">希尔基斯朵</span></figcaption>
         </figure>
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看萨武神山徒步照片" data-aria="View hiking photo from Mount Sawu">
-            <img src="assets/hiking/sawu.jpg" width="1206" height="1972" alt="萨武神山的雪地里，红色冲锋衣的帽檐上落满了雪" data-alt="Snow on the hood of my red jacket on Mount Sawu" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 360px" srcset="assets/preview/sawu-360.webp 360w, assets/preview/sawu-768.webp 768w"><img src="assets/hiking/sawu.jpg" width="1206" height="1972" alt="萨武神山的雪地里，红色冲锋衣的帽檐上落满了雪" data-alt="Snow on the hood of my red jacket on Mount Sawu" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Sawu">萨武神山</span></figcaption>
         </figure>
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看武功山徒步照片" data-aria="View hiking photo from Mount Wugong">
-            <img src="assets/hiking/wugong.jpg" width="1276" height="958" alt="穿着黄色外套望向武功山层叠的山脊" data-alt="Looking out at the ridges of Mount Wugong in a yellow jacket" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 570px" srcset="assets/preview/wugong-360.webp 360w, assets/preview/wugong-768.webp 768w"><img src="assets/hiking/wugong.jpg" width="1276" height="958" alt="穿着黄色外套望向武功山层叠的山脊" data-alt="Looking out at the ridges of Mount Wugong in a yellow jacket" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="Mount Wugong">武功山</span></figcaption>
         </figure>
         <figure>
           <button class="trail-photo" type="button" aria-haspopup="dialog" aria-label="查看麦理浩径徒步照片" data-aria="View hiking photo from MacLehose Trail">
-            <img src="assets/hiking/maclehose.jpg" width="1280" height="1706" alt="在海边的麦理浩径木牌旁留影" data-alt="Posing by the MacLehose Trail sign on the beach" loading="lazy" decoding="async">
+            <picture><source type="image/webp" sizes="(max-width: 470px) 165px, (max-width: 740px) 310px, 360px" srcset="assets/preview/maclehose-360.webp 360w, assets/preview/maclehose-768.webp 768w"><img src="assets/hiking/maclehose.jpg" width="1280" height="1706" alt="在海边的麦理浩径木牌旁留影" data-alt="Posing by the MacLehose Trail sign on the beach" loading="lazy" fetchpriority="low" decoding="async"></picture>
           </button>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg><span data-en="MacLehose Trail">麦理浩径</span></figcaption>
         </figure>

@@ -133,39 +133,38 @@ try { if (localStorage.getItem("xs-locale") === "en") setLanguage(true); } catch
 
 const internships = {
   nio: {
+    models: ["qbyt", "qbyat"],
     zh: [
-      ["自定义唤醒","在 CKWS 上引入 0.57M 参数的文本匹配模型 QbyT。在 2,800 词测试集上，相比 CKWS + FA，召回率相对提升 3.37%。在误唤醒测试中，每万条样本的误报从 11.49 次降至 3.91 次。"],
-      ["文本与语音联合注册","QbyAT 同时利用用户注册的文本与参考语音。在 1,500 词测试集上，召回率较基线相对提升 5.26%，对错误唤醒词的误接受也更少。"],
-      ["训练数据与实车验证","通过语音转写核验、强制对齐和质量复核，筛选出约 500 小时的训练语音。针对快语速近音词补充合成样本并微调模型后，实车测试中近音误唤醒从 20 次降至 7 次，正确唤醒次数保留了基线的 95%。"]
+      ["自定义唤醒", "基于 CKWS（5M）引入 QbyT（0.57M），在 2,800 词测试集中召回较 CKWS（5M）+ FA（1.56M）相对提升 3.37%；误唤醒测试中，每万条误报由 11.49 次降至 3.91 次，同源 Top 106 训练词召回达到基线的 96.42%。此外，引入 QbyAT（0.64M），融合注册文本与参考语音，在 1,500 词测试集中召回较基线相对提升 5.26%，错词误接受优于基线。"],
+      ["数据 Pipeline", "搭建 Kimi（10B）ASR 内容核验、MFA 对齐切片与质量复核流水线，筛选 52.28 万条合格线上语音（约 500 小时）用于 QbyT 训练；另筛选 5.76 万条可配对语音记录用于 QbyAT。"],
+      ["快速语音优化", "基于线上同人音频，使用 Qwen3-TTS 和 VoxCPM2 克隆合成快语速“嗨糯米”近音样本；微调 CKWS + FA，实车近音误唤醒由 20 次降至 7 次，正例唤醒数保留基线的 95%。"]
     ],
     en: [
-      ["Custom wake words","I added QbyT, a 0.57M-parameter text matching model, to CKWS. On a 2,800-word test set, recall improved by 3.37% relative to CKWS + FA. False activations fell from 11.49 to 3.91 per 10,000 test examples."],
-      ["Text and voice enrollment","QbyAT combined the registered text and a reference recording. On a 1,500-word test set it improved recall by 5.26% relative to the baseline and reduced false accepts for incorrect phrases."],
-      ["Training data and in-car tests","I screened about 500 hours of speech using transcript verification, forced alignment and quality checks. Fine-tuning on synthesized, fast-spoken near matches reduced in-car false activations from 20 to 7 while retaining 95% of the baseline’s correct activations."]
-    ]
-  },
-  byte: {
-    zh: [
-      ["商家服务会话打标","我用 Mimo 搭建“问题标签”和“问题洞察”两套工作流，结合语音转写、图片文字识别结果和会话上下文，减少意图误判。两套流程的三级标签准确率分别达到 81% 和 85%，覆盖千川、AD、抖+、星图、本地推五个业务。"],
-      ["客服问题归因与评测","我将客服操作规范整理为可供模型调用的步骤，搭建自动归因和回归评测流程，使独立解决率提升 8.3%。"],
-      ["多模态广告审核","参与 19 个广告审核智能体的参数映射和插件替换，将相同的审核流程封装为可复用的技能。"]
-    ],
-    en: [
-      ["Merchant support conversations","I built two Mimo workflows to classify and analyze issues, using transcripts, text from images and conversation context. Their third-level label accuracies reached 81% and 85%, covering five business lines."],
-      ["Support evaluation","I structured support procedures for model use and built automated root-cause analysis and regression evaluations. The independent resolution rate rose by 8.3%."],
-      ["Multimodal ad review","I helped migrate parameters and replace plugins for 19 ad review agents, turning common checks into reusable skills."]
+      ["Custom wake words", "I added QbyT (0.57M parameters) to CKWS (5M). On a 2,800-word test set, recall improved by 3.37% relative to CKWS (5M) + FA (1.56M). False activations fell from 11.49 to 3.91 per 10,000 examples. On the top 106 training words from the same source, recall reached 96.42% of the baseline. I also introduced QbyAT (0.64M), which combines the registered text and a reference recording. On a 1,500-word test set, recall improved by 5.26% over the baseline, with fewer false accepts for incorrect phrases."],
+      ["Data pipeline", "I built a pipeline for transcript verification with Kimi (10B), forced alignment and segmentation with MFA, and quality checks. I selected 522,800 speech samples from production (about 500 hours) for QbyT training and 57,600 records suitable for pairing for QbyAT."],
+      ["Fast speech", "Using recordings of the same speakers from production, I synthesized fast-spoken near matches to “Hi Nuomi” with Qwen3-TTS and VoxCPM2. Fine-tuning CKWS + FA reduced false activations on those near matches from 20 to 7 in vehicle tests, while retaining 95% of the baseline’s correct activations."]
     ]
   },
   fly: {
+    models: ["beats", "cnn-tcn"],
     zh: [
-      ["声音检测与分类","面向静音、人声和八类声音事件，我微调 BEATs，并与 Whisper Base 对照评测。宏平均 F₁ 达到 93.4%，比 Whisper Base 的 89.7% 高 3.7 个百分点。"],
-      ["流式人声检测","我开发了一个含 0.7M 参数的多尺度因果 CNN–TCN 网络，并封装成接收音频块、逐帧输出检测结果的 SDK。结合难负样本回采和语音起止点联合监督，同域留出集上的人声帧级 F₁ 达到 0.971。"],
-      ["训练框架与评测","我将模型迁移至独立训练框架，支持多 LMDB 分块加载与双路异步读取。通过同源和跨源评测，分析了噪声和数据来源对识别效果的影响。"]
+      ["声音检测与分类", "面向静音、人声检测与 8 类声音事件识别，完成 BEATs 微调及 Whisper Base 对照评测，宏平均 F₁ 达 93.4%，比 Whisper Base（89.7%）高 3.7 个百分点。将内部模型迁至独立训练框架，实现多 LMDB 分块加载与双路数据异步读取。通过声音事件同源评测与人声跨源评测，分析噪声和数据来源对识别效果的影响。"],
+      ["流式人声检测", "开发多尺度因果 CNN–TCN（0.7M）帧级识别网络并封装为流式 SDK，支持音频分块输入与帧级检测输出。结合难负样本回采与语音起止点联合监督，减少背景声误报与语音边界截断。在同域留出集上，人声帧级 F₁ 达 0.971。"]
     ],
     en: [
-      ["Sound detection and classification","I fine-tuned BEATs for silence, speech and eight kinds of sound events. It reached a macro F1 of 93.4%, up 3.7 percentage points from the Whisper Base score of 89.7%."],
-      ["Streaming voice activity detection","I developed a 0.7M-parameter multiscale causal CNN–TCN and packaged it as a streaming SDK with audio chunk input and frame-level output. Hard-negative mining and speech boundary supervision helped it reach a frame-level F1 of 0.971 on a held-out in-domain set."],
-      ["Training and evaluation","I migrated the model to an independent training framework with chunked LMDB loading and asynchronous reading. I compared performance within and across sources to study how noise and data collection affected recognition."]
+      ["Sound detection and classification", "I fine-tuned BEATs to detect silence and speech and recognize eight sound event classes. It reached 93.4% macro F1, 3.7 percentage points above Whisper Base (89.7%). I moved an internal model to a standalone training framework with chunked loading from multiple LMDB databases and two asynchronous read paths. I examined the effects of noise and data sources through within-source evaluation for sound events and cross-source evaluation for speech."],
+      ["Streaming voice activity detection", "I developed a 0.7M-parameter multiscale causal CNN–TCN and packaged it as a streaming SDK that accepts audio chunks and returns frame-level decisions. Hard-negative mining and joint supervision of speech onset and offset reduced false positives from background sounds and truncation at speech boundaries. Frame-level speech F1 reached 0.971 on an in-domain holdout set."]
+    ]
+  },
+  byte: {
+    models: [],
+    zh: [
+      ["商家服务会话打标", "基于 Mimo 搭建“问题标签”和“问题洞察”工作流，输入 ASR 转写、OCR 文本、会话及隐式文本。针对意图识别偏差和上下文干扰，优化标签判定，三级标签准确率分别达 81% 和 85%，覆盖千川、AD、抖+、星图、本地推 5 个业务。"],
+      ["客服与广告审核 Agent", "搭建客服自动归因与回归评测流程，结构化客服 SOP，独立解决率提升 8.3%；参与 19 个高准确率多模态广告审核 Agent 的参数映射和插件替换，封装为可复用 Skill。"]
+    ],
+    en: [
+      ["Merchant support conversation tagging", "I built two Mimo workflows for issue tagging and issue analysis using ASR transcripts, OCR text, conversations and implicit text. I refined label assignment to address misclassified intents and interference from context. Third-level label accuracy reached 81% and 85%, respectively, across five products — Qianchuan, AD, Dou+, Xingtu and Local Ads."],
+      ["Customer support and ad review agents", "I automated root-cause analysis and regression evaluation for customer support and structured the support procedures. The independent resolution rate rose by 8.3%. I also helped map parameters and replace plugins for 19 high-accuracy multimodal ad review agents, packaging the workflows as reusable skills."]
     ]
   }
 };
@@ -184,8 +183,30 @@ all(".detail-link").forEach(button => button.addEventListener("click", () => {
   detailTitle.textContent = one("h3 span", card).textContent;
   detailBody.replaceChildren();
   const meta = all(".metadata span", card).map(el => el.textContent);
-  addText("p", [one(".company p", card).textContent, ...meta].join(" · ")).className = "role";
-  internships[button.dataset.detail][english ? "en" : "zh"].forEach(([heading,text]) => {
+  const role = addText("p", one(".company p", card).textContent);
+  role.className = "role";
+  const period = document.createElement("span");
+  period.textContent = meta.join(" · ");
+  role.append(" · ", period);
+  const job = internships[button.dataset.detail];
+  if (job.models.length) {
+    const jump = addText("div", "");
+    jump.className = "model-links";
+    for (const model of job.models) {
+      const tab = one('[data-model="' + model + '"]');
+      const link = document.createElement("button");
+      link.type = "button";
+      link.setAttribute("aria-haspopup", "dialog");
+      link.textContent = tab.textContent + (english ? " diagram" : " 架构图");
+      link.append(one("#architectures .expand .icon").cloneNode(true));
+      link.addEventListener("click", () => {
+        tab.click();
+        showImage(one("#architectures .zoom"));
+      });
+      jump.append(link);
+    }
+  }
+  job[english ? "en" : "zh"].forEach(([heading,text]) => {
     addText("h3", heading);
     addText("p", text);
   });
@@ -209,10 +230,13 @@ all("dialog").forEach(dialog => {
 
 all(".figure-switch").forEach(group => {
   const switches = all("button", group);
-  const pictures = all(".zoom img", group.closest("figure"));
+  const figure = group.closest("figure");
+  const pictures = all(".zoom img", figure);
+  const descriptions = all(".network-caption span", figure);
   switches.forEach((button, selected) => button.addEventListener("click", () => {
     pictures.forEach((image, index) => {
       image.hidden = index !== selected;
+      if (descriptions[index]) descriptions[index].hidden = image.hidden;
       switches[index].setAttribute("aria-pressed", String(index === selected));
     });
   }));
@@ -224,6 +248,7 @@ const enlarged = one("img", area);
 const photos = all(".trail-photo");
 const photoControls = one(".photo-controls");
 let photoIndex = -1;
+let openDiagram = null;
 let fullSizeRequest;
 function cancelFullSize() {
   if (!fullSizeRequest) return;
@@ -231,7 +256,28 @@ function cancelFullSize() {
   fullSizeRequest.removeAttribute("src");
   fullSizeRequest = null;
 }
-viewer.addEventListener("close", cancelFullSize);
+viewer.addEventListener("close", () => {
+  openDiagram = null;
+  cancelFullSize();
+});
+const tallDiagram = matchMedia("(max-width: 640px)");
+function setDiagramSource(image) {
+  const source = tallDiagram.matches ? one("source", image.closest("picture")) : null;
+  enlarged.src = source ? source.srcset : image.src;
+  setImageSize(source || image);
+}
+function setImageSize(source) {
+  const w = source.getAttribute("width");
+  const h = source.getAttribute("height");
+  enlarged.dataset.ratio = w / h;
+  enlarged.style.aspectRatio = w + " / " + h;
+}
+tallDiagram.addEventListener("change", () => {
+  if (viewer.open && openDiagram) {
+    setDiagramSource(openDiagram);
+    scaleFigure(0);
+  }
+});
 const zoomLevels = [1,1.5,2,3,4,5,6];
 let zoomIndex = 0;
 function scaleFigure(index) {
@@ -258,12 +304,25 @@ function showImage(button) {
   photoControls.hidden = photoIndex < 0;
   viewer.classList.toggle("photos", photoIndex >= 0);
   one(".photo-counter").textContent = photoIndex >= 0 ? (photoIndex + 1) + " / " + photos.length : "";
-  one("#figure-title").textContent = title ? figure.dataset.label + " · " + title.textContent : one("figcaption",figure).textContent;
+  const label = one(".network-caption span:not([hidden])", figure);
+  if (title?.dataset.model) {
+    one("#figure-title").textContent = title.textContent + " · " + label.textContent;
+  } else if (title) {
+    one("#figure-title").textContent = figure.dataset.label + " · " + (label?.textContent || title.textContent);
+  } else {
+    one("#figure-title").textContent = one("figcaption",figure).textContent;
+  }
   enlarged.alt = image.alt;
   cancelFullSize();
-  // Show the cached preview instantly. Replace it only after the original decodes.
-  enlarged.src = image.currentSrc || image.src;
-  if (enlarged.src !== image.src) {
+  openDiagram = title?.dataset.model ? image : null;
+  if (openDiagram) {
+    setDiagramSource(openDiagram);
+  } else {
+    setImageSize(image);
+    enlarged.src = image.currentSrc || image.src;
+  }
+  // Keep vector diagrams in the layout chosen for the viewport.
+  if (!openDiagram && enlarged.src !== image.src) {
     const original = fullSizeRequest = new Image();
     original.decoding = "async";
     original.src = image.src;
@@ -275,8 +334,6 @@ function showImage(button) {
     if (original.decode) original.decode().then(swap).catch(() => {});
     else original.onload = swap;
   }
-  enlarged.dataset.ratio = image.getAttribute("width") / image.getAttribute("height");
-  enlarged.style.aspectRatio = image.getAttribute("width") + " / " + image.getAttribute("height");
   enlarged.style.width = "100%";
   if (!viewer.open) viewer.showModal();
   scaleFigure(0);

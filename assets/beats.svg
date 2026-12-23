@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" font-family="Arial,Helvetica,sans-serif" fill="#132943" role="img" aria-labelledby="title desc">
+<title id="title">iFLYTEK · Sound detection and classification</title><desc id="desc">BEATs and Whisper Base audio encoders were evaluated for sound classification. BEATs reached 93.4% macro F1 compared with 89.7% for Whisper Base. Training used multiple LMDBs and two asynchronous read paths.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2162a7"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#008273"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bc520e"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#93a8bf"/></marker></defs>
+<rect width="1600" height="720" fill="white"/>
+<text x="26" y="40" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(a)</text>
+<text x="81" y="40" text-anchor="start" font-size="30" fill="#132943" font-weight="700">Sound detection and classification</text>
+<text x="26" y="474" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(b)</text>
+<text x="81" y="474" text-anchor="start" font-size="30" fill="#132943" font-weight="700">Asynchronous data loading</text>
+<text x="824" y="474" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(c)</text>
+<text x="879" y="474" text-anchor="start" font-size="30" fill="#132943" font-weight="700">Evaluation protocols</text>
+<path d="M26 423H1574M796 452V697" fill="none" stroke="#bfd0df" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M732 32h40" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="782" y="39" text-anchor="start" font-size="21" fill="#263e5a">Fine-tuned BEATs</text>
+<path d="M998 32h40" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<text x="1048" y="39" text-anchor="start" font-size="21" fill="#263e5a">Whisper Base</text>
+<path d="M1252 32h40" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)"/>
+<text x="1302" y="39" text-anchor="start" font-size="21" fill="#263e5a">Metric</text>
+<path d="M29 219v2M32 218v4M34 218v4M37 218v4M39 214v12M42 215v10M45 214v12M47 206v28M50 209v22M53 209v22M55 196v48M58 203v34M60 205v30M63 193v54M66 204v32M68 208v24M71 201v38M74 210v20M76 214v12M79 211v18M81 216v8M84 217v6M87 216v8M89 218v4M92 218v4M95 214v12M97 215v10M100 214v12M102 206v28M105 209v22M108 211v18M110 204v32M113 210v20M116 213v14M118 209v22M121 214v12M123 215v10M126 209v22M129 211v18M131 212v16M134 201v38M137 206v28M139 207v26M142 193v54M144 201v38M147 204v32M150 189v62M152 200v40M155 205v30M158 194v52M160 205v30M163 209v22M165 203v34M168 211v18M171 214v12M173 211v18M176 215v10M179 217v6M181 216v8M184 218v4M186 219v2" fill="none" stroke="#2162a7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="109" y="179" text-anchor="middle" font-size="23" fill="#132943" font-weight="700">Audio clip</text>
+<text x="109" y="276" text-anchor="middle" font-size="21" fill="#263e5a">Waveform</text>
+<path d="M194 220H220V146H254" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M220 220V318H254" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<circle cx="220" cy="220" r="4.7" fill="#2162a7"/>
+<rect x="255" y="98" width="227" height="96" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="368.5" y="138" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Filterbank</text>
+<text x="368.5" y="169" text-anchor="middle" font-size="21" fill="#263e5a">Acoustic features</text>
+<path d="M483 146H516" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="517" y="98" width="230" height="96" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="632" y="138" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Patch embedding</text>
+<text x="632" y="169" text-anchor="middle" font-size="21" fill="#263e5a">Time × frequency</text>
+<path d="M748 146H781" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="98" width="222" height="96" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="893" y="138" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">BEATs</text>
+<text x="893" y="169" text-anchor="middle" font-size="21" fill="#263e5a">Transformer</text>
+<path d="M1005 146H1032" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1033" y="98" width="248" height="96" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="1157" y="138" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Classification</text>
+<text x="1157" y="169" text-anchor="middle" font-size="21" fill="#263e5a">Class scores</text>
+<path d="M1282 146H1336" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1337" y="98" width="232" height="96" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
+<text x="1453" y="138" text-anchor="middle" font-size="29" fill="#9a3f09" font-weight="700">93.4%</text>
+<text x="1453" y="169" text-anchor="middle" font-size="22" fill="#263e5a">Macro F1</text>
+<rect x="255" y="270" width="227" height="96" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="368.5" y="310" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Log-Mel</text>
+<text x="368.5" y="341" text-anchor="middle" font-size="21" fill="#263e5a">Spectrogram</text>
+<path d="M483 318H516" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="517" y="270" width="230" height="96" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="632" y="310" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Conv1D × 2</text>
+<text x="632" y="341" text-anchor="middle" font-size="21" fill="#263e5a">Temporal filters</text>
+<path d="M748 318H781" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="782" y="270" width="222" height="96" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="893" y="310" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Whisper Base</text>
+<text x="893" y="341" text-anchor="middle" font-size="21" fill="#263e5a">Transformer</text>
+<path d="M1005 318H1032" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="1033" y="270" width="248" height="96" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="1157" y="310" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Classification</text>
+<text x="1157" y="341" text-anchor="middle" font-size="21" fill="#263e5a">Class scores</text>
+<path d="M1282 318H1336" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="1337" y="270" width="232" height="96" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
+<text x="1453" y="310" text-anchor="middle" font-size="29" fill="#9a3f09" font-weight="700">89.7%</text>
+<text x="1453" y="341" text-anchor="middle" font-size="22" fill="#263e5a">Macro F1</text>
+<text x="1453" y="237" text-anchor="middle" font-size="23" fill="#9a3f09" font-weight="700">+3.7 pp</text>
+<rect x="30" y="550" width="191" height="94" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="125.5" y="589" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">LMDB files</text>
+<text x="125.5" y="620" text-anchor="middle" font-size="21" fill="#263e5a">Data shards</text>
+<path d="M222 597H252V548H283" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M252 597V646H283" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="252" cy="597" r="4.7" fill="#2162a7"/>
+<rect x="284" y="513" width="200" height="70" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="384" y="556" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Read path 1</text>
+<rect x="284" y="611" width="200" height="70" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="384" y="654" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Read path 2</text>
+<path d="M485 548H515V597H548" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M485 646H515V597" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="515" cy="597" r="4.7" fill="#2162a7"/>
+<rect x="549" y="550" width="218" height="94" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="658" y="589" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Training</text>
+<text x="658" y="620" text-anchor="middle" font-size="21" fill="#263e5a">Batch input</text>
+<rect x="834" y="505" width="322" height="82" rx="8" fill="#ffffff" stroke="#93a8bf" stroke-width="2"/>
+<text x="995" y="538" text-anchor="middle" font-size="23" fill="#142b47" font-weight="700">Sound events</text>
+<text x="995" y="569" text-anchor="middle" font-size="21" fill="#263e5a">8 event classes</text>
+<rect x="834" y="611" width="322" height="82" rx="8" fill="#ffffff" stroke="#93a8bf" stroke-width="2"/>
+<text x="995" y="644" text-anchor="middle" font-size="23" fill="#142b47" font-weight="700">Speech detection</text>
+<text x="995" y="675" text-anchor="middle" font-size="21" fill="#263e5a">Speech and silence</text>
+<path d="M1157 546H1227" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1157 652H1227" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="1228" y="505" width="342" height="82" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="1399" y="538" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Within-source test</text>
+<text x="1399" y="569" text-anchor="middle" font-size="21" fill="#263e5a">Same data source</text>
+<rect x="1228" y="611" width="342" height="82" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="1399" y="644" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Cross-source test</text>
+<text x="1399" y="675" text-anchor="middle" font-size="21" fill="#263e5a">Different data sources</text>
+</svg>

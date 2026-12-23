@@ -12,8 +12,8 @@
   <link rel="preload" href="assets/preview/campus-1360.webp" as="image" type="image/webp" media="(min-width: 741px)" fetchpriority="high">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/allura.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -108,7 +108,7 @@
             <div class="mark nio"><picture><source type="image/webp" srcset="assets/preview/nio-104.webp"><img decoding="async" width="426" height="395" src="assets/nio.png" alt=""></picture></div>
             <div>
               <h3><span data-en="NIO">蔚来</span><small>NIO</small></h3>
-              <p data-en="Voice Wake-up · LLM Team">大模型团队 · 语音唤醒</p>
+              <p data-en="Voice Wake-up · LLM Team">大模型团队（语音唤醒）</p>
             </div>
           </div>
           <div class="metadata">
@@ -117,27 +117,8 @@
             <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
             <span data-en="Shanghai">上海</span>
           </div>
-          <p class="outcome" data-en="For custom wake words, I used text matching to cut false activations from 11.49 to 3.91 per 10,000 examples.">为车载语音助手开发自定义唤醒词匹配模型，每万条测试样本的误唤醒次数从 11.49 降至 3.91。</p>
+          <p class="outcome" data-en="I added QbyT (0.57M parameters) to CKWS (5M). On a 2,800-word test set, recall improved by 3.37% relative to CKWS (5M) + FA (1.56M).">基于 CKWS（5M）引入 QbyT（0.57M），在 2,800 词测试集中召回较 CKWS（5M）+ FA（1.56M）相对提升 3.37%。</p>
           <button type="button" class="detail-link" data-detail="nio" aria-haspopup="dialog" aria-label="查看蔚来实习详情" data-aria="View NIO internship details">
-            <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
-          </button>
-        </article>
-        <article class="job">
-          <div class="company">
-            <div class="mark byte"><picture><source type="image/webp" srcset="assets/preview/bytedance-520.webp"><img decoding="async" width="710" height="122" src="assets/bytedance.png" alt=""></picture></div>
-            <div>
-              <h3><span data-en="ByteDance">字节跳动</span><small>ByteDance</small></h3>
-              <p data-en="Model Operations · AI Automation">模型运营 · 智能提效</p>
-            </div>
-          </div>
-          <div class="metadata">
-            <svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>
-            <span data-en="Aug – Oct 2026">2026.08 – 2026.10</span>
-            <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
-            <span data-en="Chengdu">成都</span>
-          </div>
-          <p class="outcome" data-en="I built dialogue tagging workflows for five businesses and helped improve the support agent’s independent resolution rate by 8.3%.">为五个业务搭建商家会话打标流程，优化客服问题归因与回归评测，使独立解决率提升 8.3%。</p>
-          <button type="button" class="detail-link" data-detail="byte" aria-haspopup="dialog" aria-label="查看字节跳动实习详情" data-aria="View ByteDance internship details">
             <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
           </button>
         </article>
@@ -155,12 +136,69 @@
             <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
             <span data-en="Hefei">合肥</span>
           </div>
-          <p class="outcome" data-en="I trained a sound classifier and built a streaming voice activity detection SDK. The detector reached a frame-level F1 of 0.971 on an in-domain test set.">训练声音分类模型，将流式人声检测网络封装为 SDK。在同域留出集上，人声帧级 F₁ 达到 0.971。</p>
+          <p class="outcome" data-en="I fine-tuned BEATs to detect silence and speech and recognize eight sound event classes. It reached 93.4% macro F1, 3.7 percentage points above Whisper Base (89.7%).">面向静音、人声检测与 8 类声音事件识别，完成 BEATs 微调及 Whisper Base 对照评测，宏平均 F₁ 达 93.4%，比 Whisper Base（89.7%）高 3.7 个百分点。</p>
           <button type="button" class="detail-link" data-detail="fly" aria-haspopup="dialog" aria-label="查看科大讯飞实习详情" data-aria="View iFLYTEK internship details">
             <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
           </button>
         </article>
+        <article class="job">
+          <div class="company">
+            <div class="mark byte"><picture><source type="image/webp" srcset="assets/preview/bytedance-520.webp"><img decoding="async" width="710" height="122" src="assets/bytedance.png" alt=""></picture></div>
+            <div>
+              <h3><span data-en="ByteDance">字节跳动</span><small>ByteDance</small></h3>
+              <p data-en="Model Operations · AI Automation">模型运营（智能提效）</p>
+            </div>
+          </div>
+          <div class="metadata">
+            <svg class="icon" aria-hidden="true"><use href="#i-CalendarDays"/></svg>
+            <span data-en="Aug – Oct 2026">2026.08 – 2026.10</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
+            <span data-en="Chengdu">成都</span>
+          </div>
+          <p class="outcome" data-en="I refined label assignment to address misclassified intents and interference from context. Third-level label accuracy reached 81% and 85% across five products.">针对意图识别偏差和上下文干扰，优化标签判定，三级标签准确率分别达 81% 和 85%，覆盖千川、AD、抖+、星图、本地推 5 个业务。</p>
+          <button type="button" class="detail-link" data-detail="byte" aria-haspopup="dialog" aria-label="查看字节跳动实习详情" data-aria="View ByteDance internship details">
+            <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
+          </button>
+        </article>
       </div>
+      <figure class="figure networks" id="architectures" aria-labelledby="network-title">
+        <figcaption class="network-head">
+          <div>
+            <h3 id="network-title" data-en="Speech model architectures">语音模型架构</h3>
+            <div id="network-description" class="network-caption" aria-live="polite" aria-atomic="true">
+              <span data-en="NIO · Text-based wake-word detection">蔚来 · 自定义唤醒（文本注册）</span>
+              <span hidden data-en="NIO · Text and audio enrollment">蔚来 · 自定义唤醒（文本与参考语音联合注册）</span>
+              <span hidden data-en="iFLYTEK · Streaming voice activity detection">科大讯飞 · 流式人声检测</span>
+              <span hidden data-en="iFLYTEK · Sound detection and classification">科大讯飞 · 声音检测与分类</span>
+            </div>
+          </div>
+          <div class="figure-switch" role="group" aria-labelledby="network-title">
+            <button type="button" data-model="qbyt" aria-pressed="true">QbyT</button>
+            <button type="button" data-model="qbyat" aria-pressed="false">QbyAT</button>
+            <button type="button" data-model="cnn-tcn" aria-pressed="false">CNN–TCN</button>
+            <button type="button" data-model="beats" aria-pressed="false">BEATs</button>
+          </div>
+        </figcaption>
+        <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选语音模型架构图" data-aria="Enlarge the selected speech model architecture" aria-describedby="network-description">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/qbyt-portrait.svg" width="640" height="960">
+            <img decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyt.svg" alt="QbyT 将文本转成音节序列，从 CKWS 编码中截取 CTC 候选，与音节嵌入拼接后由 Transformer 和 GRU 打分。" data-alt="QbyT concatenates syllable embeddings with CTC candidates cropped from CKWS encoder states. A Transformer and GRU score each match.">
+          </picture>
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/qbyat-portrait.svg" width="640" height="960">
+            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyat.svg" alt="QbyAT 以文本音节为查询、参考语音为键和值，用交叉注意力和文本残差生成融合模板，再与实时语音候选匹配。" data-alt="QbyAT uses text queries and reference audio keys and values. Cross-attention and a text residual form the template for matching live audio.">
+          </picture>
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/cnn-tcn-portrait.svg" width="640" height="960">
+            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/cnn-tcn.svg" alt="多尺度因果 CNN 与 TCN 保留历史上下文，按帧识别人声。训练时回采难负样本，并联合监督语音起止点。" data-alt="A multiscale causal CNN and TCN retain past context to detect speech frame by frame. Training uses hard negatives and speech boundary supervision.">
+          </picture>
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/beats-portrait.svg" width="640" height="960">
+            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/beats.svg" alt="BEATs 与 Whisper Base 的声音分类对照，展示声学前端、编码器、双路异步读取和评测方式。" data-alt="BEATs and Whisper Base audio classification, with acoustic front ends, encoder paths, asynchronous loading and evaluation protocols.">
+          </picture>
+          <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
+        </button>
+      </figure>
     </section>
     <section id="research" class="research block" aria-labelledby="projects">
       <div class="wrap">
@@ -240,7 +278,7 @@
           </figcaption>
         </figure>
       </article>
-      <article class="study paper">
+      <article class="study paper" id="mspe">
         <div class="study-copy">
           <h3 class="paper-zh">多波束星载光子计数激光雷达信号提取</h3>
           <h4 lang="en">MSPE-Net: Signal Extraction for Multi-Beam Spaceborne Photon-Counting Lidar</h4>
@@ -256,15 +294,22 @@
         </div>
         <figure class="figure" data-label="MSPE-Net">
           <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选 MSPE-Net 研究图" data-aria="Enlarge the MSPE-Net figure">
-            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-net-640.webp 640w, assets/preview/mspe-net-1080.webp 1080w"><img decoding="async" src="assets/mspe-net.png" width="6054" height="2402" loading="lazy" fetchpriority="low" alt="MSPE-Net 编码器、跳跃连接和语义感知门控解码器" data-alt="MSPE-Net encoder, skip connections and decoder with semantic-aware gating"></picture>
-            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-tracks-640.webp 640w, assets/preview/mspe-tracks-1080.webp 1080w"><img decoding="async" hidden src="assets/mspe-tracks.png" width="2121" height="1677" loading="lazy" fetchpriority="low" alt="输入轨道数从 1 增至 5 时，五类地形的 F1 分数变化" data-alt="F1 scores by terrain type with one to five input tracks"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-net-640.webp 640w, assets/preview/mspe-net-1080.webp 1080w"><img decoding="async" hidden src="assets/mspe-net.png" width="6054" height="2402" loading="lazy" fetchpriority="low" alt="MSPE-Net 编码器、跳跃连接和语义感知门控解码器" data-alt="MSPE-Net encoder, skip connections and decoder with semantic-aware gating"></picture>
+            <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/mspe-mountain-640.webp 640w, assets/preview/mspe-mountain-1080.webp 1080w"><img decoding="async" src="assets/mspe-mountain.webp" width="3200" height="2415" loading="lazy" fetchpriority="low" alt="山地 3 号场景的多波束去噪结果。左侧为 ICESat-2 重复观测轨道，中间和右侧分别对比 MSPE-Net 与另外五种方法的三维光子云及沿轨剖面。" data-alt="Multi-beam denoising in mountain scene 3. ICESat-2 repeat tracks on the left, 3D photon clouds and along-track profiles comparing MSPE-Net with five other methods on the right."></picture>
             <picture><source type="image/webp" sizes="(max-width: 740px) 335px, 535px" srcset="assets/preview/terrain-640.webp 640w, assets/preview/terrain-1080.webp 1080w"><img decoding="async" hidden src="assets/terrain.png" width="2100" height="1104" loading="lazy" fetchpriority="low" alt="山地和极地数字高程模型及 ICESat-2 多轨道聚合示例" data-alt="Terrain elevations and ICESat-2 tracks in mountain and polar regions"></picture>
             <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
           </button>
-          <figcaption class="figure-switch">
-            <button type="button" aria-pressed="true" data-en="Architecture">模型架构</button>
-            <button type="button" aria-pressed="false" data-en="F1 scores">检测性能</button>
-            <button type="button" aria-pressed="false" data-en="Terrain">测试地形</button>
+          <figcaption class="study-caption">
+            <div class="figure-switch" role="group" aria-label="MSPE-Net 研究图" data-aria="MSPE-Net figures">
+              <button type="button" aria-pressed="false" data-en="Architecture">模型架构</button>
+              <button type="button" aria-pressed="true" data-en="Denoising">山地去噪</button>
+              <button type="button" aria-pressed="false" data-en="Terrain">测试地形</button>
+            </div>
+            <div class="network-caption" aria-live="polite" aria-atomic="true">
+              <span hidden data-en="MSPE-Net encoder and semantic-aware gating">MSPE-Net 编码器与语义感知门控解码器</span>
+              <span data-en="Multi-beam denoising in mountain scene 3 across eight tracks and six methods">山地 3 号场景的多波束去噪结果，含 8 条轨道和 6 种方法</span>
+              <span hidden data-en="Terrain and ICESat-2 tracks in mountain and polar regions">山地和极地的数字高程模型与 ICESat-2 轨道</span>
+            </div>
           </figcaption>
         </figure>
       </article>

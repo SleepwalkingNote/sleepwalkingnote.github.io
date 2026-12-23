@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960" font-family="Arial,Helvetica,sans-serif" fill="#132943" role="img" aria-labelledby="title desc">
+<title id="title">Streaming voice activity detection</title><desc id="desc">Causal filters process audio chunks and transfer context to the next chunk. Boundary supervision and hard negative mining improve speech detection.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2162a7"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#008273"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bc520e"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#93a8bf"/></marker></defs>
+<rect width="640" height="960" fill="white"/>
+<text x="18" y="38" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(a)</text>
+<text x="70" y="38" text-anchor="start" font-size="29" fill="#132943" font-weight="700">Streaming CNN–TCN · 0.7M</text>
+<rect x="20" y="68" width="279" height="80" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="159.5" y="100" text-anchor="middle" font-size="25" fill="#104d85" font-weight="700">Audio chunks</text>
+<text x="159.5" y="131" text-anchor="middle" font-size="23" fill="#263e5a">Feature frames</text>
+<rect x="341" y="68" width="279" height="80" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
+<text x="480.5" y="100" text-anchor="middle" font-size="25" fill="#00625b" font-weight="700">Past context</text>
+<text x="480.5" y="131" text-anchor="middle" font-size="23" fill="#263e5a">Previous chunk</text>
+<path d="M159 149v27" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M480 149V218H300" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<path d="M480 218V326H300" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<circle cx="480" cy="218" r="4.7" fill="#008273"/>
+<rect x="20" y="177" width="279" height="80" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="159.5" y="209" text-anchor="middle" font-size="25" fill="#104d85" font-weight="700">Multiscale CNN</text>
+<text x="159.5" y="240" text-anchor="middle" font-size="23" fill="#263e5a">Causal filters</text>
+<path d="M159 258v27" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="20" y="286" width="279" height="80" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="159.5" y="318" text-anchor="middle" font-size="25" fill="#104d85" font-weight="700">Causal TCN</text>
+<text x="159.5" y="349" text-anchor="middle" font-size="23" fill="#263e5a">Temporal context</text>
+<path d="M159 367v27" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="20" y="395" width="279" height="80" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="159.5" y="427" text-anchor="middle" font-size="25" fill="#104d85" font-weight="700">Frame classifier</text>
+<text x="159.5" y="458" text-anchor="middle" font-size="23" fill="#263e5a">Speech score</text>
+<path d="M300 435H340" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="341" y="395" width="279" height="80" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="480.5" y="427" text-anchor="middle" font-size="25" fill="#104d85" font-weight="700">Streaming SDK</text>
+<text x="480.5" y="458" text-anchor="middle" font-size="23" fill="#263e5a">Frame-level output</text>
+<path d="M18 495H622" fill="none" stroke="#bfd0df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="18" y="536" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(b)</text>
+<text x="70" y="536" text-anchor="start" font-size="29" fill="#132943" font-weight="700">Frame-level supervision</text>
+<rect x="20" y="557" width="279" height="80" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
+<text x="159.5" y="589" text-anchor="middle" font-size="25" fill="#9a3f09" font-weight="700">Speech labels</text>
+<text x="159.5" y="620" text-anchor="middle" font-size="23" fill="#263e5a">Onset and offset</text>
+<rect x="341" y="557" width="279" height="80" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
+<text x="480.5" y="589" text-anchor="middle" font-size="25" fill="#9a3f09" font-weight="700">Hard negatives</text>
+<text x="480.5" y="620" text-anchor="middle" font-size="23" fill="#263e5a">False positives</text>
+<path d="M160 638V658H256V675" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)" stroke-dasharray="7 6"/>
+<path d="M480 638V658H384V675" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)" stroke-dasharray="7 6"/>
+<rect x="98" y="676" width="444" height="61" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
+<text x="320" y="714.5" text-anchor="middle" font-size="25" fill="#9a3f09" font-weight="700">Detector training</text>
+<path d="M18 756H622" fill="none" stroke="#bfd0df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="18" y="797" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(c)</text>
+<text x="70" y="797" text-anchor="start" font-size="29" fill="#132943" font-weight="700">Chunked inference</text>
+<rect x="20" y="826" width="159" height="62" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="99.5" y="865" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Chunk n</text>
+<rect x="20" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="40" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="60" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="80" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="100" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="120" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="140" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="160" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<path d="M180 857h59" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="240" y="826" width="159" height="62" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="319.5" y="865" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Chunk n + 1</text>
+<rect x="240" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="260" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="280" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="300" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="320" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="340" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="360" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="380" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<path d="M400 857h59" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="460" y="826" width="159" height="62" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
+<text x="539.5" y="865" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Chunk n + 2</text>
+<rect x="460" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="480" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="500" y="907" width="17" height="33" rx="2" fill="#2162a7" stroke="none" stroke-width="2"/>
+<rect x="520" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="540" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="560" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="580" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+<rect x="600" y="907" width="17" height="33" rx="2" fill="#d6e4f3" stroke="none" stroke-width="2"/>
+</svg>

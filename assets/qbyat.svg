@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" font-family="Arial,Helvetica,sans-serif" fill="#132943" role="img" aria-labelledby="title desc">
-<title id="title">QbyAT · Text and audio enrollment</title><desc id="desc">Text queries attend to keys and values from a reference recording. Adding the text residual produces a syllable-aligned template. The template and candidate audio share the Transformer and GRU matcher.</desc>
+<title id="title">QbyAT · Text and audio enrollment</title><desc id="desc">Text queries attend to keys and values from a reference recording. Adding the text residual produces a 200-dimensional template per syllable. The template and candidate audio share the Transformer and GRU matcher.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2162a7"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#008273"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#bc520e"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#93a8bf"/></marker></defs>
 <rect width="1600" height="720" fill="white"/>
 <text x="26" y="40" text-anchor="start" font-size="31" fill="#132943" font-weight="700" font-family="Georgia,serif">(a)</text>
@@ -20,14 +20,14 @@
 <text x="120.5" y="142" text-anchor="middle" font-size="21" fill="#263e5a">Syllable IDs</text>
 <rect x="250" y="77" width="230" height="84" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
 <text x="365" y="111" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Text embedding</text>
-<text x="365" y="142" text-anchor="middle" font-size="21" fill="#263e5a">M × 128</text>
+<text x="365" y="142" text-anchor="middle" font-size="21" fill="#263e5a">M × 200</text>
 <path d="M216 119H249" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
 <rect x="26" y="195" width="189" height="84" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
 <text x="120.5" y="229" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Reference</text>
 <text x="120.5" y="260" text-anchor="middle" font-size="21" fill="#263e5a">Recorded audio</text>
 <rect x="250" y="195" width="230" height="84" rx="8" fill="#e0f4ef" stroke="#008273" stroke-width="2"/>
 <text x="365" y="229" text-anchor="middle" font-size="23" fill="#00625b" font-weight="700">Shared CKWS</text>
-<text x="365" y="260" text-anchor="middle" font-size="21" fill="#263e5a">Projection to 128</text>
+<text x="365" y="260" text-anchor="middle" font-size="21" fill="#263e5a">Projection to 200</text>
 <path d="M216 237H249" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
 <path d="M481 119H513V151H546" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
 <path d="M481 237H513V215H546" fill="none" stroke="#008273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#t)"/>
@@ -40,7 +40,7 @@
 <path d="M784 183H815" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)"/>
 <rect x="816" y="137" width="193" height="92" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
 <text x="912.5" y="175" text-anchor="middle" font-size="23" fill="#9a3f09" font-weight="700">Template</text>
-<text x="912.5" y="206" text-anchor="middle" font-size="21" fill="#263e5a">M × 128</text>
+<text x="912.5" y="206" text-anchor="middle" font-size="21" fill="#263e5a">M × 200</text>
 <path d="M1010 183H1041" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)"/>
 <path d="M35 345v2M38 344v4M40 344v4M43 344v4M46 340v12M48 341v10M51 341v10M53 333v26M56 335v22M59 335v22M61 323v46M64 329v34M67 331v30M69 319v54M72 329v34M75 333v26M77 325v42M80 335v22M82 338v16M85 335v22M88 341v10M90 343v6M93 341v10M96 343v6M98 344v4M101 341v10M104 342v8M106 341v10M109 335v22M111 337v18M114 337v18M117 329v34M119 335v22M122 338v16M125 333v26M127 339v14M130 341v10M132 336v20M135 339v14M138 339v14M140 331v30M143 334v24M146 335v22M148 322v48M151 329v34M154 331v30M156 316v60M159 326v40M161 330v32M164 317v58M167 328v36M169 333v26M172 324v44M175 333v26M177 337v18M180 333v26M183 339v14M185 341v10M188 339v14M190 343v6M193 344v4M196 343v6M198 344v4" fill="none" stroke="#2162a7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="118" y="305" text-anchor="middle" font-size="23" fill="#132943" font-weight="700">Live audio</text>
@@ -56,11 +56,11 @@
 <path d="M784 346H815" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="816" y="303" width="193" height="86" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
 <text x="912.5" y="338" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Projection</text>
-<text x="912.5" y="369" text-anchor="middle" font-size="21" fill="#263e5a">L × 128</text>
+<text x="912.5" y="369" text-anchor="middle" font-size="21" fill="#263e5a">L × 200</text>
 <path d="M1010 346H1024V216H1041" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="1042" y="137" width="219" height="103" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
 <text x="1151.5" y="180.5" text-anchor="middle" font-size="24" fill="#9a3f09" font-weight="700">Concatenate</text>
-<text x="1151.5" y="211.5" text-anchor="middle" font-size="22" fill="#263e5a">(M + L) × 128</text>
+<text x="1151.5" y="211.5" text-anchor="middle" font-size="22" fill="#263e5a">(M + L) × 200</text>
 <path d="M1262 188H1308" fill="none" stroke="#2162a7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="1309" y="137" width="262" height="103" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
 <text x="1440" y="180.5" text-anchor="middle" font-size="23" fill="#104d85" font-weight="700">Sequence matcher</text>
@@ -90,7 +90,7 @@
 <path d="M590 598H623" fill="none" stroke="#bc520e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#f)"/>
 <rect x="624" y="550" width="142" height="96" rx="8" fill="#ffecd9" stroke="#bc520e" stroke-width="2"/>
 <text x="695" y="590" text-anchor="middle" font-size="23" fill="#9a3f09" font-weight="700">Fused</text>
-<text x="695" y="621" text-anchor="middle" font-size="21" fill="#263e5a">M × 128</text>
+<text x="695" y="621" text-anchor="middle" font-size="21" fill="#263e5a">M × 200</text>
 <rect x="838" y="543" width="244" height="104" rx="8" fill="#e4effb" stroke="#2162a7" stroke-width="2"/>
 <text x="960" y="587" text-anchor="middle" font-size="24" fill="#104d85" font-weight="700">Transformer × 2</text>
 <text x="960" y="618" text-anchor="middle" font-size="21" fill="#263e5a">4 heads · FFN 512</text>

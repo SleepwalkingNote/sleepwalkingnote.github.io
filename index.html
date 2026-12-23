@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/allura.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=5">
-  <script src="site.js?v=5" defer></script>
+  <script src="site.js?v=6" defer></script>
 </head>
 <body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -136,7 +136,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-MapPin"/></svg>
             <span data-en="Hefei">合肥</span>
           </div>
-          <p class="outcome" data-en="I fine-tuned BEATs to detect silence and speech and recognize eight sound event classes. It reached 93.4% macro F1, 3.7 percentage points above Whisper Base (89.7%).">面向静音、人声检测与 8 类声音事件识别，完成 BEATs 微调及 Whisper Base 对照评测，宏平均 F₁ 达 93.4%，比 Whisper Base（89.7%）高 3.7 个百分点。</p>
+          <p class="outcome" data-en="I developed a 0.7M-parameter multiscale causal CNN–TCN and packaged it as a streaming SDK that accepts audio chunks and returns frame-level decisions.">开发多尺度因果 CNN–TCN（0.7M）帧级识别网络并封装为流式 SDK，支持音频分块输入与帧级检测输出。</p>
           <button type="button" class="detail-link" data-detail="fly" aria-haspopup="dialog" aria-label="查看科大讯飞实习详情" data-aria="View iFLYTEK internship details">
             <span data-en="View details">查看详情</span><svg class="icon" aria-hidden="true"><use href="#i-Plus"/></svg>
           </button>
@@ -169,32 +169,26 @@
               <span data-en="NIO · Text-based wake-word detection">蔚来 · 自定义唤醒（文本注册）</span>
               <span hidden data-en="NIO · Text and audio enrollment">蔚来 · 自定义唤醒（文本与参考语音联合注册）</span>
               <span hidden data-en="iFLYTEK · Streaming voice activity detection">科大讯飞 · 流式人声检测</span>
-              <span hidden data-en="iFLYTEK · Sound detection and classification">科大讯飞 · 声音检测与分类</span>
             </div>
           </div>
           <div class="figure-switch" role="group" aria-labelledby="network-title">
             <button type="button" data-model="qbyt" aria-pressed="true">QbyT</button>
             <button type="button" data-model="qbyat" aria-pressed="false">QbyAT</button>
             <button type="button" data-model="cnn-tcn" aria-pressed="false">CNN–TCN</button>
-            <button type="button" data-model="beats" aria-pressed="false">BEATs</button>
           </div>
         </figcaption>
         <button type="button" class="zoom" aria-haspopup="dialog" aria-label="放大所选语音模型架构图" data-aria="Enlarge the selected speech model architecture" aria-describedby="network-description">
           <picture>
-            <source media="(max-width: 640px)" srcset="assets/qbyt-portrait.svg" width="640" height="960">
-            <img decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyt.svg" alt="QbyT 将文本转成音节序列，从 CKWS 编码中截取 CTC 候选，与音节嵌入拼接后由 Transformer 和 GRU 打分。" data-alt="QbyT concatenates syllable embeddings with CTC candidates cropped from CKWS encoder states. A Transformer and GRU score each match.">
+            <source media="(max-width: 640px)" srcset="assets/qbyt-portrait.svg?v=6" width="640" height="960">
+            <img decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyt.svg?v=6" alt="QbyT 将音节嵌入与 CKWS 候选语音特征沿序列维拼接，每个位置均为 200 维，再用 Transformer 和 GRU 打分。" data-alt="QbyT concatenates 200-dimensional syllable embeddings and 200-dimensional CKWS candidate frames along the sequence axis. A Transformer and GRU score each match.">
           </picture>
           <picture>
-            <source media="(max-width: 640px)" srcset="assets/qbyat-portrait.svg" width="640" height="960">
-            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyat.svg" alt="QbyAT 以文本音节为查询、参考语音为键和值，用交叉注意力和文本残差生成融合模板，再与实时语音候选匹配。" data-alt="QbyAT uses text queries and reference audio keys and values. Cross-attention and a text residual form the template for matching live audio.">
+            <source media="(max-width: 640px)" srcset="assets/qbyat-portrait.svg?v=6" width="640" height="960">
+            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/qbyat.svg?v=6" alt="QbyAT 以文本音节为查询、参考语音为键和值，用交叉注意力和文本残差生成每个音节 200 维的融合模板，再与实时语音候选匹配。" data-alt="QbyAT uses text queries and reference audio keys and values. Cross-attention and a text residual form a template with 200 features per syllable for matching live audio.">
           </picture>
           <picture>
             <source media="(max-width: 640px)" srcset="assets/cnn-tcn-portrait.svg" width="640" height="960">
             <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/cnn-tcn.svg" alt="多尺度因果 CNN 与 TCN 保留历史上下文，按帧识别人声。训练时回采难负样本，并联合监督语音起止点。" data-alt="A multiscale causal CNN and TCN retain past context to detect speech frame by frame. Training uses hard negatives and speech boundary supervision.">
-          </picture>
-          <picture>
-            <source media="(max-width: 640px)" srcset="assets/beats-portrait.svg" width="640" height="960">
-            <img hidden decoding="async" width="1600" height="720" loading="lazy" fetchpriority="low" src="assets/beats.svg" alt="BEATs 与 Whisper Base 的声音分类对照，展示声学前端、编码器、双路异步读取和评测方式。" data-alt="BEATs and Whisper Base audio classification, with acoustic front ends, encoder paths, asynchronous loading and evaluation protocols.">
           </picture>
           <span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-Expand"/></svg></span>
         </button>

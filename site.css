@@ -296,30 +296,6 @@ html[lang=en] .paper h4 { margin: 9px 0; font-size: 1.35rem; color: var(--ink); 
 .skills { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 38px; }
 .skills dt { display: flex; gap: 11px; align-items: center; }
 .skills dd { margin-top: 13px; }
-#hiking { border-top:1px solid var(--line); }
-#hiking h2 { margin-bottom:14px; }
-#hiking p { color:var(--body); font-size:1.0625rem; text-wrap:pretty; }
-.trails { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:clamp(12px,1.4vw,20px); margin-top:30px; }
-.trails figure { position:relative; grid-column:span 4; min-width:0; aspect-ratio:1/1.04; }
-.trails figure:nth-child(n+4) { grid-column:span 3; aspect-ratio:3/4; }
-.trails figure:nth-child(5) { grid-column:span 6; aspect-ratio:auto; }
-.trail-photo { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; border-radius:var(--radius); cursor:zoom-in; background:var(--pale); }
-.trail-photo img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease-out; }
-.trails figure:first-child img { object-position:50% 84%; }
-.trails figure:nth-child(3) img { object-position:50% 32%; }
-@media (hover:hover) {
-  .trail-photo:hover img { transform:scale(1.04); }
-}
-.trails figcaption {
-  display:flex; align-items:center; gap:7px; position:absolute; inset:auto 0 0; pointer-events:none;
-  padding:56px 20px 17px; font-size:1.0625rem; font-weight:650; color:white; line-height:1.5;
-  background:linear-gradient(transparent, rgb(7 17 35 / 74%)); border-radius:0 0 var(--radius) var(--radius);
-}
-.trails figcaption .icon { width:1.1em; height:1.1em; }
-.photo-controls { display:flex; align-items:center; gap:2px; padding-right:10px; margin-right:6px; border-right:1px solid var(--line); }
-.photo-counter { color:var(--body); font-size:.9rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
-#viewer.photos[open] { width:min(1040px,94vw); }
-#viewer.photos .image-area { background:#101825; }
 footer { background: var(--pale); }
 .bottom { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; color: #526580; font-size: .92rem; padding-block: 28px; }
 .bottom span { margin-right: auto; }
@@ -439,7 +415,6 @@ dialog[open] { animation: appear .2s ease-out; }
   .discipline::before { margin:0 10px 0 3px; }
   .mail { padding-left:12px; gap:7px; }
   .actions .icon { width: 1.1rem; height: 1.1rem; }
-  .trails figcaption { padding: 42px 12px 12px; font-size:.95rem; gap:5px; }
 }
 @media (max-width: 740px) {
   .networks { margin-top: 29px; }
@@ -494,12 +469,6 @@ dialog[open] { animation: appear .2s ease-out; }
   .program h4, .awards h3, .skills dt { font-size:1.06rem; }
   .skills { grid-template-columns:1fr; gap:23px; }
   .skills dd { margin-top:7px; }
-  #hiking p { font-size:1rem; }
-  .trails { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:21px; }
-  .trails figure:nth-child(n) { grid-column:auto; aspect-ratio:3/4; }
-  .trails figure:nth-child(5) img { object-position:32% center; }
-  .trail-photo, .trails figcaption { --radius:12px; }
-  .trails figcaption { font-size:.9rem; padding-inline:10px; }
   .bottom { gap:12px 20px; padding-block: 22px; font-size:.875rem; }
   .bottom span { width:100%; }
   .dialog-head { padding:11px 10px 11px 20px; gap:4px; }
@@ -510,12 +479,6 @@ dialog[open] { animation: appear .2s ease-out; }
   #figure-title { font-size:1rem; padding: 0 6px; }
   .zoom-tools { display:flex; width:100%; }
   .zoom-tools .close { margin-left:auto; }
-  .photo-controls { padding-right: 4px; margin-right:0; }
-  #viewer.photos .zoom-tools { gap:0; }
-  #viewer.photos .zoom-tools button { width:clamp(33px,9.7vw,42px); }
-  #viewer.photos .dialog-head { padding-inline:6px; }
-  #viewer.photos .image-area { touch-action:pan-y pinch-zoom; }
-  #viewer.photos .image-area.movable { touch-action:auto; }
   .image-area { height: 68dvh; }
 }
 @media (min-width:741px) and (max-width:816px) {

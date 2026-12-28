@@ -22,7 +22,7 @@ if ("IntersectionObserver" in window) {
       near.unobserve(box);
     }
   }, {rootMargin:"420px 0px"});
-  for (const box of all(".zoom, .trail-photo, .seal")) {
+  for (const box of all(".zoom, .seal")) {
     if (box.getBoundingClientRect().top > innerHeight + 420) {
       for (const picture of all("picture", box)) picture.hidden = true;
       near.observe(box);
@@ -245,9 +245,6 @@ all(".figure-switch").forEach(group => {
 const viewer = one("#viewer");
 const area = one(".image-area");
 const enlarged = one("img", area);
-const photos = all(".trail-photo");
-const photoControls = one(".photo-controls");
-let photoIndex = -1;
 let openDiagram = null;
 let fullSizeRequest;
 function cancelFullSize() {
@@ -300,10 +297,6 @@ function showImage(button) {
   const image = one("img:not([hidden])", button);
   const figure = button.closest("figure");
   const title = one('[aria-pressed="true"]',figure);
-  photoIndex = photos.indexOf(button);
-  photoControls.hidden = photoIndex < 0;
-  viewer.classList.toggle("photos", photoIndex >= 0);
-  one(".photo-counter").textContent = photoIndex >= 0 ? (photoIndex + 1) + " / " + photos.length : "";
   const label = one(".network-caption span:not([hidden])", figure);
   if (title?.dataset.model) {
     one("#figure-title").textContent = title.textContent + " · " + label.textContent;
@@ -338,26 +331,7 @@ function showImage(button) {
   if (!viewer.open) viewer.showModal();
   scaleFigure(0);
 }
-all(".zoom, .trail-photo").forEach(button => button.addEventListener("click", () => showImage(button)));
-function stepPhoto(step) {
-  if (photoIndex < 0) return;
-  showImage(photos[(photoIndex + step + photos.length) % photos.length]);
-}
-all("[data-step]").forEach(button => button.addEventListener("click", () => {
-  stepPhoto(Number(button.dataset.step));
-}));
-let swipeStart;
-area.addEventListener("touchstart", event => {
-  swipeStart = photoIndex >= 0 && !zoomIndex && event.touches.length === 1 ? event.touches[0] : null;
-}, {passive:true});
-area.addEventListener("touchend", event => {
-  if (!swipeStart) return;
-  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
-  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
-  swipeStart = null;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) stepPhoto(dx < 0 ? 1 : -1);
-}, {passive:true});
-area.addEventListener("touchcancel", () => { swipeStart = null; });
+all(".zoom").forEach(button => button.addEventListener("click", () => showImage(button)));
 all("[data-zoom]").forEach(button => button.addEventListener("click", () => {
   const step = Number(button.dataset.zoom);
   scaleFigure(step === 0 ? 0 : zoomIndex + step);
@@ -365,10 +339,6 @@ all("[data-zoom]").forEach(button => button.addEventListener("click", () => {
 addEventListener("resize", () => { if (viewer.open) scaleFigure(0); });
 viewer.addEventListener("keydown", event => {
   if (event.ctrlKey || event.metaKey) return;
-  if (photoIndex >= 0 && !zoomIndex && ["ArrowLeft","ArrowRight"].includes(event.key)) {
-    event.preventDefault();
-    stepPhoto(event.key === "ArrowLeft" ? -1 : 1);
-  }
   if (event.key === "+" || event.key === "=") scaleFigure(zoomIndex+1);
   if (event.key === "-") scaleFigure(zoomIndex-1);
   if (event.key === "0") scaleFigure(0);
